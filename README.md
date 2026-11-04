@@ -1,0 +1,138 @@
+# 🎮 Kanav's Little World — Interactive Pixel-Art RPG Portfolio
+
+> *"A developer's journey, one pixel at a time."*
+
+A cozy, explorable 2D pixel-art RPG developer portfolio inspired by the warm atmosphere of *Stardew Valley* and classic top-down overworld adventure games. Built for **Kanav**, a Computer Science Engineering student at ADYPU, Pune.
+
+---
+
+## 🌟 Highlights
+
+- **Original Pixel-Art Human Avatar**: Custom-rendered college student character with 4-direction idle & walking animations, backpack, and authentic drop shadows.
+- **Explorable 2.5D Overworld**: Rich custom HTML5 Canvas grid engine with cobblestone paths, animated water shimmers, pine trees, flower meadows, lanterns, and day/dusk ambient lighting.
+- **Smooth Movement & Physics**: 60fps game loop with AABB collision detection, wall sliding, map boundary clamping, and responsive camera tracking.
+- **Dual Mode — RPG & Recruiter Mode**:
+  - **RPG World Mode**: Interactive exploration with proximity prompts, dialogue panels, quest discovery tracking, and synthesized 8-bit sound effects.
+  - **Recruiter Mode (Portfolio Overview)**: Instant, accessible, clean resume-style view designed for hiring managers and quick reviews.
+- **Multi-Platform Controls**:
+  - **Desktop**: `W`, `A`, `S`, `D` / Arrow keys to move, `E` or `Enter` to interact, `ESC` to close dialogue panels.
+  - **Mobile**: On-screen virtual 4-way D-Pad and responsive `INTERACT (E)` touch action button.
+- **Synthesized 8-Bit Audio**: Powered by the Web Audio API with zero external audio assets to fail (footsteps, interaction chimes, fanfare). Muted by default with a quick toggle.
+
+---
+
+## 🗺️ Overworld Locations & Portfolio Sections
+
+| Landmark | Portfolio Section | Description |
+| :--- | :--- | :--- |
+| **Kanav's Cabin** (Location A) | **About Me** | Cozy cabin with chimney smoke, personal background, academic focus at ADYPU Pune, and aspirations. |
+| **Developer Workshop** (Location B) | **Projects** | Tech lab with glowing monitors; quest cards for CivicLens AI, MentorForge AI, Census 2027, PotionCheck, College Complaint System, and Xtunnel. |
+| **Skill Tree Monolith** (Location C) | **Technical Skills** | Ancient runic obelisk displaying skills across Languages, AI/ML, Frontend, Developer Tools, and Collaboration. |
+| **Trophy Noticeboard** (Location D) | **Hackathons & Activities** | Community board with verified badges for SIH 2025, HackWarts, MIT AOE Agentic AI, Prompt Wars, and Innovathon. |
+| **The Bookshelf** (Location E) | **Certificates & Learning** | Serene outdoor library with verified course certificates from Michigan (Coursera), LetsUpgrade, Anthropic, and Google. |
+| **Village Postbox** (Location F) | **Contact Me** | Red mailbox near the entrance with direct links to LinkedIn, GitHub, and email contact options. |
+| **Whispering Lotus Pond** | **Peaceful Reflection** | Calm animated pond with lotus blossoms and thoughts on craft and perseverance. |
+| **World Guidepost** | **Navigation Guide** | Directional arrows and keybinding reference. |
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: React 18 + TypeScript
+- **Bundler**: Vite
+- **Styling**: Tailwind CSS with custom pixel-art palettes & retro font stacks
+- **Engine**: Lightweight Custom 2D Canvas Tile & Sprite Engine (`image-rendering: pixelated`)
+- **Audio**: Web Audio API (Synthesized chimes & footsteps)
+- **Icons**: Lucide React
+- **Deployment Target**: Vercel
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (version 18 or higher)
+- npm or pnpm
+
+### Installation & Local Development
+
+1. **Clone or navigate to the repository:**
+   ```bash
+   cd Kanav_Portfolio.RPG
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the local development server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+5. **Preview production build locally:**
+   ```bash
+   npm run preview
+   ```
+
+---
+
+## ✏️ Customization & Personal Data Guide
+
+All personal information is strictly separated into dedicated files under `src/data/`. You do not need to modify game engine code to update your portfolio:
+
+### 1. Personal Bio & Social Links (`src/data/profile.ts`)
+- **Email**: Update `socialLinks.email` with your verified email address.
+- **Bio**: Adjust `bioIntro` or paragraphs in `fullBio`.
+- **Resume**: If you have a resume PDF, drop it in `public/resume.pdf` and link to it in your contact modal.
+
+### 2. Projects (`src/data/projects.ts`)
+- Update live demo URLs, repository URLs, or descriptions for:
+  - `CivicLens AI`
+  - `MentorForge AI`
+  - `Census 2027 Digital Enumeration Guide` (Live demo: `https://census-2027-smoky.vercel.app`, Repo: `https://github.com/kanavjedi0726/Census-2027`)
+  - `PotionCheck — AI Ingredient Analyzer` (Repo: `https://github.com/kanavjedi0726/Hackawarts-Project`)
+  - `College Complaint Management System`
+  - `Xtunnel — Secure Messaging Platform`
+- Add new projects by appending objects to the `projectsData` array.
+
+### 3. Skills (`src/data/skills.ts`)
+- Grouped into 5 skill trees: Programming Languages, AI & ML, Web Development, Developer Tools, Collaboration.
+- Add or edit skills with custom descriptive notes and category tags.
+
+### 4. Hackathons & Activities (`src/data/achievements.ts`)
+- Clearly distinguishes between **Participation**, **Finalist / Selection**, and **Winner**.
+- Add dates, host organizations, and domain tags.
+
+### 5. Certificates (`src/data/certificates.ts`)
+- Add verification links to `credentialUrl` for Coursera, LetsUpgrade, Anthropic, or Google Gen AI APAC Academy as certificates are issued.
+
+---
+
+## ☁️ Deployment on Vercel
+
+This portfolio is configured for zero-friction Vercel deployment:
+
+1. Push this project to your GitHub account (e.g. `https://github.com/kanavjedi0726/Kanav_Portfolio.RPG`).
+2. Log into [Vercel](https://vercel.com) and click **"Add New Project"**.
+3. Select your repository.
+4. Vercel will automatically detect **Vite**:
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Install Command**: `npm install`
+5. Click **"Deploy"**.
+6. Your live RPG portfolio will be deployed with automatic HTTPS, fast edge caching, and responsive asset delivery!
+
+---
+
+## 📜 License
+
+Created with ❤️ by **Kanav**. Built for personal portfolio, educational, and creative presentation purposes.
