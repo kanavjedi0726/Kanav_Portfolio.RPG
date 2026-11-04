@@ -2,6 +2,11 @@
 
 > *"A developer's journey, one pixel at a time."*
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-kanav--portfolio--rpg.vercel.app-00DC82?style=for-the-badge&logo=vercel&logoColor=white)](https://kanav-portfolio-rpg.vercel.app/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Kanav__Portfolio.RPG-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kanavjedi0726/Kanav_Portfolio.RPG)
+
+🌐 **Live Website**: [https://kanav-portfolio-rpg.vercel.app/](https://kanav-portfolio-rpg.vercel.app/)
+
 A cozy, explorable 2D pixel-art RPG developer portfolio inspired by the warm atmosphere of *Stardew Valley* and classic top-down overworld adventure games. Built for **Kanav**, a Computer Science Engineering student at ADYPU, Pune.
 
 ---
@@ -119,17 +124,16 @@ All personal information is strictly separated into dedicated files under `src/d
 
 ## ☁️ Deployment on Vercel
 
-This portfolio is configured for zero-friction Vercel deployment:
+The portfolio is deployed live on Vercel at:
+👉 **[https://kanav-portfolio-rpg.vercel.app/](https://kanav-portfolio-rpg.vercel.app/)**
 
-1. Push this project to your GitHub account (e.g. `https://github.com/kanavjedi0726/Kanav_Portfolio.RPG`).
-2. Log into [Vercel](https://vercel.com) and click **"Add New Project"**.
-3. Select your repository.
-4. Vercel will automatically detect **Vite**:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Install Command**: `npm install`
-5. Click **"Deploy"**.
-6. Your live RPG portfolio will be deployed with automatic HTTPS, fast edge caching, and responsive asset delivery!
+### Continuous Deployment Settings
+- **Framework Preset**: Vite
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Install Command**: `npm install`
+
+Any future commits pushed to the `main` branch will automatically trigger a fresh Vercel deployment and update the live site.
 
 ---
 
