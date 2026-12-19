@@ -127,6 +127,11 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
                             Featured
                           </span>
                         )}
+                        {project.badgeLabel && (
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#7dd3fc]">
+                            {project.badgeLabel}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

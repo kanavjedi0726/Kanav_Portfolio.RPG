@@ -13,10 +13,13 @@ import {
   Sparkles,
   Award,
   BookOpen,
-  Mail
+  Mail,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { ModalType } from '../types';
 import { INTERACTIVE_ZONES } from '../game/constants';
+import { dayNightManager } from '../game/dayNight';
 import { soundManager } from '../utils/sound';
 import { MusicPlayerWidget } from './MusicPlayerWidget';
 
@@ -34,8 +37,15 @@ export const HUD: React.FC<HUDProps> = ({
   isRecruiterMode
 }) => {
   const [isMuted, setIsMuted] = useState(soundManager.getMuted());
+  const [isNight, setIsNight] = useState(dayNightManager.isNight());
   const [showQuestDropdown, setShowQuestDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    return dayNightManager.subscribe(() => {
+      setIsNight(dayNightManager.isNight());
+    });
+  }, []);
 
   useEffect(() => {
     if (!showQuestDropdown) return;
@@ -192,6 +202,27 @@ export const HUD: React.FC<HUDProps> = ({
 
           {/* Background Music Player Widget */}
           <MusicPlayerWidget />
+
+          {/* Day / Night Mode Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playBlip();
+              dayNightManager.toggleMode();
+            }}
+            aria-label={isNight ? 'Switch to Day mode' : 'Switch to Night mode'}
+            title={isNight ? 'Night Mode — Click for Day' : 'Day Mode — Click for Night'}
+            className={`border-2 p-1.5 sm:p-2 rounded-xl shadow-pixel active:scale-95 transition-all flex items-center gap-1 font-mono text-[10px] ${
+              isNight
+                ? 'bg-[#1c1b3a]/95 border-[#818cf8] text-[#fde047] hover:bg-[#272552]'
+                : 'bg-[#1e1e2cf2] border-[#4a4458] text-[#fde047] hover:border-[#fbb938] hover:bg-[#2c2a3e]'
+            }`}
+          >
+            {isNight ? <Moon className="w-4 h-4 text-[#c7d2fe]" /> : <Sun className="w-4 h-4 text-[#fde047]" />}
+            <span className="hidden xl:inline font-bold text-[#f7edd0]">
+              {isNight ? 'Night' : 'Day'}
+            </span>
+          </button>
 
           {/* Toggle Recruiter / Portfolio Overview Mode Button */}
           <button

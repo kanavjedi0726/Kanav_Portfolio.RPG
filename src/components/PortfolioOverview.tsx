@@ -3,7 +3,7 @@ import { profileData } from '../data/profile';
 import { projectsData } from '../data/projects';
 import { skillsData } from '../data/skills';
 import { achievementsData } from '../data/achievements';
-import { certificatesData } from '../data/certificates';
+import { certificatesData, ongoingProgramsData } from '../data/certificates';
 import { 
   Gamepad2, 
   ExternalLink, 
@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { MusicPlayerWidget } from './MusicPlayerWidget';
+import { PixelPortrait } from './PixelPortrait';
 
 interface PortfolioOverviewProps {
   onBackToGame: () => void;
@@ -117,11 +118,21 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
                 {profileData.bioIntro}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#a5a0b8] pt-2">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#a5a0b8] pt-2">
                 <span className="flex items-center gap-1.5">
                   <GraduationCap className="w-4 h-4 text-[#fbb938]" />
-                  <span>ADYPU, Pune</span>
+                  <span>{profileData.education.year ?? 'B.Tech'} • B.Tech CSE • ADYPU, Pune</span>
                 </span>
+                {profileData.education.minor && (
+                  <span className="px-2 py-0.5 rounded bg-[#242038] border border-[#c084fc]/40 text-[#e9d5ff]">
+                    Minor: {profileData.education.minor}
+                  </span>
+                )}
+                {profileData.education.cgpa && (
+                  <span className="px-2 py-0.5 rounded bg-[#182924] border border-[#4ade80]/40 text-[#86efac]">
+                    1st-Yr CGPA: {profileData.education.cgpa}
+                  </span>
+                )}
                 <span className="flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-[#38bdf8]" />
                   <span>Pune, Maharashtra, India</span>
@@ -159,29 +170,12 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               </div>
             </div>
 
-            {/* Stylized Pixel Avatar Portrait Card (Curly Hair + Yellow Hoodie + Blue Pants) */}
-            <div className="w-36 h-36 bg-[#252238] border-2 border-[#fbb938] rounded-2xl flex flex-col items-center justify-center p-3 shadow-pixel flex-shrink-0 self-center md:self-auto">
-              {/* Curly hair */}
-              <div className="w-12 h-7 bg-[#18181b] rounded-t-md relative">
-                <div className="absolute -top-1 left-2 w-3 h-2 bg-[#18181b] rounded-full" />
-                <div className="absolute -top-1.5 right-2 w-3 h-2.5 bg-[#18181b] rounded-full" />
-              </div>
-              {/* Face with eyes */}
-              <div className="w-9 h-6 bg-[#fcd3ad] flex items-center justify-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-[1px]" />
-                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-[1px]" />
-              </div>
-              {/* Yellow Hoodie Body */}
-              <div className="w-14 h-10 bg-[#f59e0b] rounded-sm relative flex justify-center">
-                <div className="w-4 h-1.5 bg-[#fbbf24] rounded-full -top-0.5" />
-                <div className="w-7 h-3 bg-[#d97706] rounded-[2px] mt-5" />
-              </div>
-              {/* Blue Pants */}
-              <div className="flex gap-1.5">
-                <div className="w-4 h-5 bg-[#2563eb]" />
-                <div className="w-4 h-5 bg-[#2563eb]" />
-              </div>
-              <span className="font-pixel text-[9px] text-[#fbb938] mt-2">KANAV</span>
+            {/* Custom Pixel-Art Character Portrait Card */}
+            <div className="flex flex-col items-center gap-2 flex-shrink-0 self-center md:self-auto bg-[#1b1929] border-2 border-[#fbb938]/60 rounded-2xl p-3 shadow-pixel">
+              <PixelPortrait size={120} />
+              <span className="font-pixel text-[9px] text-[#fbb938] tracking-widest uppercase">
+                KANAV LODHA
+              </span>
             </div>
           </div>
         </section>
@@ -277,11 +271,18 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
                       <h3 className="font-bold text-base text-[#f7edd0]">
                         {project.title}
                       </h3>
-                      {project.featured && (
-                        <span className="inline-block mt-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#fbb938]/15 border border-[#fbb938]/40 text-[#fbb938] uppercase">
-                          Featured
-                        </span>
-                      )}
+                      <div className="flex items-center gap-1.5 flex-wrap mt-1">
+                        {project.featured && (
+                          <span className="inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#fbb938]/15 border border-[#fbb938]/40 text-[#fbb938] uppercase">
+                            Featured
+                          </span>
+                        )}
+                        {project.badgeLabel && (
+                          <span className="inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#7dd3fc]">
+                            {project.badgeLabel}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded border flex-shrink-0 ${
                       project.status === 'Completed'
@@ -434,8 +435,16 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-[#2e2a3f] text-[11px] font-mono">
-                  <span className="text-[#a5a0b8]">Status:</span>
-                  <span className="text-[#4ade80] font-semibold">{item.statusLabel}</span>
+                  <span className="text-[#a5a0b8]">Role / Status:</span>
+                  <span className={`font-semibold ${
+                    item.statusType === 'Finalist / Selection'
+                      ? 'text-[#c084fc]'
+                      : item.statusType === 'Volunteering'
+                      ? 'text-[#f9a8d4]'
+                      : item.statusType === 'Team Member'
+                      ? 'text-[#7dd3fc]'
+                      : 'text-[#60a5fa]'
+                  }`}>{item.statusLabel}</span>
                 </div>
               </div>
             ))}
@@ -509,6 +518,45 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               </div>
             ))}
           </div>
+
+          {/* Ongoing Learning & Community Programs (Separate from completed certificates) */}
+          {ongoingProgramsData.length > 0 && (
+            <div className="pt-4 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#fbb938] uppercase">
+                <Users className="w-4 h-4" />
+                <span>Ongoing Learning & Community Programs</span>
+              </div>
+              <div className="grid grid-cols-1 gap-4">
+                {ongoingProgramsData.map(prog => (
+                  <div
+                    key={prog.id}
+                    className="bg-[#211e33] border-2 border-[#fbb938]/40 rounded-xl p-4 shadow-pixel"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                      <div>
+                        <h3 className="font-semibold text-sm text-[#f7edd0]">{prog.title}</h3>
+                        <p className="text-xs text-[#a5a0b8] font-mono">{prog.organization}</p>
+                      </div>
+                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-[#fbb938]/15 border border-[#fbb938]/40 text-[#fbb938] self-start">
+                        {prog.statusLabel}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#dcd7eb] leading-relaxed mb-3">{prog.description}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {prog.tags.map(t => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded bg-[#161424] border border-[#2e2a3f] text-[10px] font-mono text-[#fde68a]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* CONTACT SECTION */}

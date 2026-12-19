@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { DialoguePanel } from '../DialoguePanel';
-import { Volume2, VolumeX, RotateCcw, Briefcase, Keyboard, Music, Play, Pause } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Briefcase, Keyboard, Music, Play, Pause, Sun, Moon } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
 import { musicManager } from '../../utils/music';
+import { dayNightManager } from '../../game/dayNight';
 
 interface SettingsModalProps {
   onClose: () => void;
@@ -21,14 +22,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [isMusicPlaying, setIsMusicPlaying] = useState(musicManager.isPlaying());
   const [isMusicMuted, setIsMusicMuted] = useState(musicManager.getIsMuted());
   const [musicVol, setMusicVol] = useState(musicManager.getVolume());
+  const [isNight, setIsNight] = useState(dayNightManager.isNight());
+  const [autoCycle, setAutoCycle] = useState(dayNightManager.getAutoCycle());
 
   useEffect(() => {
-    const unsub = musicManager.subscribe(() => {
+    const unsubMusic = musicManager.subscribe(() => {
       setIsMusicPlaying(musicManager.isPlaying());
       setIsMusicMuted(musicManager.getIsMuted());
       setMusicVol(musicManager.getVolume());
     });
-    return unsub;
+    const unsubTime = dayNightManager.subscribe(() => {
+      setIsNight(dayNightManager.isNight());
+      setAutoCycle(dayNightManager.getAutoCycle());
+    });
+    return () => {
+      unsubMusic();
+      unsubTime();
+    };
   }, []);
 
   const toggleSfx = () => {
@@ -96,6 +106,48 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <span className="text-[11px] font-mono text-[#a5a0b8] w-10 text-right">
               {Math.round(musicVol * 100)}%
             </span>
+          </div>
+        </div>
+
+        {/* Day / Night Cycle Controls */}
+        <div className="bg-[#201e30] border-2 border-[#3c3749] rounded-xl p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#161522] border border-[#818cf8]/40 flex items-center justify-center">
+                {isNight ? <Moon className="w-5 h-5 text-[#c7d2fe]" /> : <Sun className="w-5 h-5 text-[#fde047]" />}
+              </div>
+              <div>
+                <h4 className="font-semibold text-sm text-[#f7edd0]">World Lighting ({isNight ? 'Night' : 'Day'})</h4>
+                <p className="text-xs text-[#a5a0b8]">Toggle stars, aurora, shooting stars & daylight clouds</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playBlip();
+                dayNightManager.toggleMode();
+              }}
+              className="px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition-all border bg-[#2c2a3e] hover:border-[#fbb938] text-[#f7edd0] border-[#4a4458]"
+            >
+              {isNight ? 'DAY' : 'NIGHT'}
+            </button>
+          </div>
+          <div className="pt-2 border-t border-[#312e44] flex items-center justify-between text-xs font-mono">
+            <span className="text-[#a5a0b8]">Automatic Day/Night Cycle</span>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playBlip();
+                dayNightManager.toggleAutoCycle();
+              }}
+              className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-all ${
+                autoCycle
+                  ? 'bg-[#22c55e] text-[#14141d] border-[#4ade80]'
+                  : 'bg-[#2c2a3e] text-[#a5a0b8] border-[#4a4458]'
+              }`}
+            >
+              {autoCycle ? 'AUTO ON' : 'MANUAL'}
+            </button>
           </div>
         </div>
 

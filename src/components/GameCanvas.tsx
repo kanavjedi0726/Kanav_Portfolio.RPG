@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import { Direction, InteractiveZone } from '../types';
-import { TILE_SIZE, MAP_COLS, MAP_ROWS, INTERACTIVE_ZONES } from '../game/constants';
+import { TILE_SIZE, MAP_COLS, MAP_ROWS, SKY_ROWS, INTERACTIVE_ZONES } from '../game/constants';
 import { TileMap } from '../game/mapData';
+import { IDEALS_BY_ID } from '../game/ideals';
 import {
   drawTile,
   drawTree,
@@ -19,6 +20,19 @@ import {
   drawPlayerAvatar,
   drawInteractionPrompt
 } from '../game/sprites';
+import {
+  drawExtendedTile,
+  drawWaterfall,
+  drawCherryBlossomTree,
+  drawBambooCluster,
+  drawStoneLantern,
+  drawToriiGate,
+  drawMountainShrine,
+  drawIdealTablet,
+  drawMountainRock
+} from '../game/worldSprites';
+import { WorldAtmosphere } from '../game/atmosphere';
+import { dayNightManager } from '../game/dayNight';
 import { musicManager } from '../utils/music';
 
 interface GameCanvasProps {
@@ -30,17 +44,6 @@ interface GameCanvasProps {
   nearbyZone: InteractiveZone | null;
   discoveredZones: Set<string>;
   onTriggerInteraction: () => void;
-}
-
-// Ambient floating particles
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  alpha: number;
-  pulseSpeed: number;
 }
 
 const CORE_LANDMARK_IDS = ['about', 'projects', 'skills', 'achievements', 'certificates', 'contact'];
@@ -59,7 +62,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const tickRef = useRef(0);
   const lastTimeRef = useRef<number | null>(null);
-  const particlesRef = useRef<Particle[]>([]);
+  const atmosphereRef = useRef<WorldAtmosphere | null>(null);
+
+  if (!atmosphereRef.current) {
+    atmosphereRef.current = new WorldAtmosphere();
+  }
 
   // Mirror rapidly changing props into refs so the RAF loop never tears down/restarts
   const playerPosRef = useRef(playerPos);
@@ -75,23 +82,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   useEffect(() => { walkFrameRef.current = walkFrame; }, [walkFrame]);
   useEffect(() => { nearbyZoneRef.current = nearbyZone; }, [nearbyZone]);
   useEffect(() => { discoveredZonesRef.current = discoveredZones; }, [discoveredZones]);
-
-  // Initialize ambient fireflies / pollen
-  useEffect(() => {
-    const p: Particle[] = [];
-    for (let i = 0; i < 35; i++) {
-      p.push({
-        x: Math.random() * (MAP_COLS * TILE_SIZE),
-        y: Math.random() * (MAP_ROWS * TILE_SIZE),
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: -0.2 - Math.random() * 0.3,
-        size: 2 + Math.random() * 2.5,
-        alpha: 0.3 + Math.random() * 0.5,
-        pulseSpeed: 0.03 + Math.random() * 0.05
-      });
-    }
-    particlesRef.current = p;
-  }, []);
 
   // Single continuous render loop
   useEffect(() => {
@@ -113,6 +103,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       tickRef.current += dt;
       const tick = tickRef.current;
 
+      const nightFactor = dayNightManager.step(dt);
+      const atmosphere = atmosphereRef.current!;
+      atmosphere.update(dt, nightFactor);
+
       const curPos = playerPosRef.current;
       const curDir = directionRef.current;
       const curMoving = isMovingRef.current;
@@ -126,11 +120,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // Disable image smoothing for sharp pixel art
       ctx.imageSmoothingEnabled = false;
 
-      // Camera coordinates centered on player
+      // Camera coordinates centered on player (slightly nudged up near north sky so peaks shine)
       const targetCamX = curPos.x - width / 2;
-      const targetCamY = curPos.y - height / 2;
+      const targetCamY = curPos.y - height / 2 - 18;
 
-      // Clamp camera to map boundaries; if viewport is larger than map, center the map
       const worldW = MAP_COLS * TILE_SIZE;
       const worldH = MAP_ROWS * TILE_SIZE;
       const camX = width >= worldW
@@ -141,13 +134,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         : Math.max(0, Math.min(worldH - height, targetCamY));
 
       // Clear background
-      ctx.fillStyle = '#1c1b26';
+      ctx.fillStyle = nightFactor > 0.5 ? '#0e1129' : '#1c2430';
       ctx.fillRect(0, 0, width, height);
 
-      // 1. Render Ground Tiles within camera frustum
+      // 1. Render Ground Tiles (skipping sky vista rows 0..SKY_ROWS-1)
       const startCol = Math.max(0, Math.floor(camX / TILE_SIZE));
       const endCol = Math.min(MAP_COLS - 1, Math.ceil((camX + width) / TILE_SIZE));
-      const startRow = Math.max(0, Math.floor(camY / TILE_SIZE));
+      const startRow = Math.max(SKY_ROWS, Math.floor(camY / TILE_SIZE));
       const endRow = Math.min(MAP_ROWS - 1, Math.ceil((camY + height) / TILE_SIZE));
 
       for (let r = startRow; r <= endRow; r++) {
@@ -155,19 +148,33 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           const screenX = Math.round(c * TILE_SIZE - camX);
           const screenY = Math.round(r * TILE_SIZE - camY);
           const tileType = tileMap.ground[r][c];
-          drawTile(ctx, tileType, screenX, screenY, tick, c, r);
+          if (tileType >= 5) {
+            drawExtendedTile(ctx, tileType, screenX, screenY, tick, c, r);
+          } else {
+            drawTile(ctx, tileType, screenX, screenY, tick, c, r);
+          }
         }
       }
 
-      // 2. Collect all renderable entities for Y-sorting (depth / 2.5D sorting)
+      // 2. Render Distant Sky, Stars, Moon/Sun, Aurora, Shooting Stars, Clouds, Birds & Mountains
+      atmosphere.drawSkyAndMountains(ctx, camX, camY, width, tick, nightFactor);
+
+      // 3. Render Waterfall cascading down cliff behind plunge pool (cols 26..29, rows 6..11)
+      const wfX = Math.round(26 * TILE_SIZE - camX);
+      const wfY = Math.round(6 * TILE_SIZE - camY);
+      if (wfX + 140 > 0 && wfX - 20 < width && wfY + 210 > 0 && wfY < height) {
+        drawWaterfall(ctx, wfX, wfY, tick, curNearby?.id === 'waterfall');
+      }
+
+      // 4. Collect all renderable entities for Y-sorting (depth / 2.5D sorting)
       interface RenderableEntity {
-        y: number; // sort key
+        y: number;
         draw: () => void;
       }
 
       const entities: RenderableEntity[] = [];
 
-      // Add Cabin (About Me)
+      // Existing Village Landmarks
       const cabin = INTERACTIVE_ZONES.find(z => z.id === 'about')!;
       const cabinScreenX = Math.round(cabin.x * TILE_SIZE - camX);
       const cabinScreenY = Math.round(cabin.y * TILE_SIZE - camY);
@@ -176,7 +183,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawCabin(ctx, cabinScreenX, cabinScreenY, tick, curNearby?.id === 'about')
       });
 
-      // Add Workshop (Projects)
       const workshop = INTERACTIVE_ZONES.find(z => z.id === 'projects')!;
       const workshopScreenX = Math.round(workshop.x * TILE_SIZE - camX);
       const workshopScreenY = Math.round(workshop.y * TILE_SIZE - camY);
@@ -185,7 +191,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawWorkshop(ctx, workshopScreenX, workshopScreenY, tick, curNearby?.id === 'projects')
       });
 
-      // Add Skill Monolith (Skills)
       const monolith = INTERACTIVE_ZONES.find(z => z.id === 'skills')!;
       const monolithScreenX = Math.round(monolith.x * TILE_SIZE - camX);
       const monolithScreenY = Math.round(monolith.y * TILE_SIZE - camY);
@@ -194,7 +199,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawSkillMonolith(ctx, monolithScreenX, monolithScreenY, tick, curNearby?.id === 'skills')
       });
 
-      // Add Trophy Board (Achievements)
       const trophyBoard = INTERACTIVE_ZONES.find(z => z.id === 'achievements')!;
       const trophyScreenX = Math.round(trophyBoard.x * TILE_SIZE - camX);
       const trophyScreenY = Math.round(trophyBoard.y * TILE_SIZE - camY);
@@ -203,7 +207,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawTrophyBoard(ctx, trophyScreenX, trophyScreenY, tick, curNearby?.id === 'achievements')
       });
 
-      // Add Bookshelf (Certificates)
       const bookshelf = INTERACTIVE_ZONES.find(z => z.id === 'certificates')!;
       const bookshelfScreenX = Math.round(bookshelf.x * TILE_SIZE - camX);
       const bookshelfScreenY = Math.round(bookshelf.y * TILE_SIZE - camY);
@@ -212,7 +215,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawBookshelf(ctx, bookshelfScreenX, bookshelfScreenY, tick, curNearby?.id === 'certificates')
       });
 
-      // Add Mailbox (Contact)
       const mailbox = INTERACTIVE_ZONES.find(z => z.id === 'contact')!;
       const mailboxScreenX = Math.round(mailbox.x * TILE_SIZE - camX);
       const mailboxScreenY = Math.round(mailbox.y * TILE_SIZE - camY);
@@ -221,7 +223,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawMailbox(ctx, mailboxScreenX, mailboxScreenY, tick, curNearby?.id === 'contact')
       });
 
-      // Add Guidepost
       const guidepost = INTERACTIVE_ZONES.find(z => z.id === 'signpost')!;
       const guideScreenX = Math.round(guidepost.x * TILE_SIZE - camX);
       const guideScreenY = Math.round(guidepost.y * TILE_SIZE - camY);
@@ -230,40 +231,112 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawGuidepost(ctx, guideScreenX, guideScreenY, curNearby?.id === 'signpost')
       });
 
-      // Add Trees & map decorations
+      // Hidden Hall of Ideals — Japanese Mountain Shrine
+      const shrine = INTERACTIVE_ZONES.find(z => z.id === 'shrine')!;
+      const shrineScreenX = Math.round(shrine.x * TILE_SIZE - camX);
+      const shrineScreenY = Math.round(shrine.y * TILE_SIZE - camY);
+      entities.push({
+        y: (shrine.y + shrine.height) * TILE_SIZE - 10,
+        draw: () => drawMountainShrine(ctx, shrineScreenX, shrineScreenY, tick, nightFactor, curNearby?.id === 'shrine')
+      });
+
+      // Traditional Red Torii Gate spanning staircase at cols 12..15, row 16
+      const toriiScreenX = Math.round(12 * TILE_SIZE - camX);
+      const toriiScreenY = Math.round(16 * TILE_SIZE - camY);
+      entities.push({
+        y: 17 * TILE_SIZE - 4,
+        draw: () => drawToriiGate(ctx, toriiScreenX, toriiScreenY)
+      });
+
+      // 7 Glowing Ideal Inscription Tablets around the Shrine Courtyard
+      INTERACTIVE_ZONES.forEach(zone => {
+        if (!zone.idealId) return;
+        const entry = IDEALS_BY_ID[zone.idealId];
+        const tx = Math.round(zone.x * TILE_SIZE - camX);
+        const ty = Math.round(zone.y * TILE_SIZE - camY);
+        entities.push({
+          y: (zone.y + 1) * TILE_SIZE - 2,
+          draw: () =>
+            drawIdealTablet(
+              ctx,
+              tx,
+              ty,
+              entry.accent,
+              tick,
+              nightFactor,
+              curNearby?.id === zone.id,
+              curDiscovered.has(zone.id)
+            )
+        });
+      });
+
+      // Map Decorations (Trees, Sakura, Bamboo, Lanterns, Stone Lanterns, Rocks, Sunflowers, Benches, Jukebox)
       tileMap.decorations.forEach(dec => {
         const decScreenX = Math.round(dec.x * TILE_SIZE - camX);
         const decScreenY = Math.round(dec.y * TILE_SIZE - camY);
+        if (decScreenX < -96 || decScreenX > width + 96 || decScreenY < -96 || decScreenY > height + 96) {
+          return;
+        }
 
-        if (dec.type === 'tree') {
-          entities.push({
-            y: (dec.y + 2) * TILE_SIZE,
-            draw: () => drawTree(ctx, decScreenX, decScreenY)
-          });
-        } else if (dec.type === 'lantern') {
-          entities.push({
-            y: (dec.y + 1) * TILE_SIZE,
-            draw: () => drawLantern(ctx, decScreenX, decScreenY, tick)
-          });
-        } else if (dec.type === 'bench') {
-          entities.push({
-            y: (dec.y + 1) * TILE_SIZE,
-            draw: () => drawBench(ctx, decScreenX, decScreenY)
-          });
-        } else if (dec.type === 'sunflower') {
-          entities.push({
-            y: (dec.y + 1) * TILE_SIZE,
-            draw: () => drawSunflower(ctx, decScreenX, decScreenY, tick, dec.x + dec.y)
-          });
-        } else if (dec.type === 'jukebox') {
-          entities.push({
-            y: (dec.y + 1) * TILE_SIZE,
-            draw: () => drawJukebox(ctx, decScreenX, decScreenY, tick, musicManager.isPlaying(), curNearby?.id === 'jukebox')
-          });
+        switch (dec.type) {
+          case 'tree':
+            entities.push({
+              y: (dec.y + 2) * TILE_SIZE,
+              draw: () => drawTree(ctx, decScreenX, decScreenY)
+            });
+            break;
+          case 'cherryBlossom':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE + 18,
+              draw: () => drawCherryBlossomTree(ctx, decScreenX, decScreenY, tick, dec.x + dec.y)
+            });
+            break;
+          case 'bamboo':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawBambooCluster(ctx, decScreenX, decScreenY, tick, dec.x * 3 + dec.y)
+            });
+            break;
+          case 'stoneLantern':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawStoneLantern(ctx, decScreenX, decScreenY, tick, nightFactor)
+            });
+            break;
+          case 'rock':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawMountainRock(ctx, decScreenX, decScreenY)
+            });
+            break;
+          case 'lantern':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawLantern(ctx, decScreenX, decScreenY, tick)
+            });
+            break;
+          case 'bench':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawBench(ctx, decScreenX, decScreenY)
+            });
+            break;
+          case 'sunflower':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawSunflower(ctx, decScreenX, decScreenY, tick, dec.x + dec.y)
+            });
+            break;
+          case 'jukebox':
+            entities.push({
+              y: (dec.y + 1) * TILE_SIZE,
+              draw: () => drawJukebox(ctx, decScreenX, decScreenY, tick, musicManager.isPlaying(), curNearby?.id === 'jukebox')
+            });
+            break;
         }
       });
 
-      // Add Player Avatar
+      // Player Avatar
       const playerScreenX = Math.round(curPos.x - camX);
       const playerScreenY = Math.round(curPos.y - camY);
       entities.push({
@@ -271,13 +344,35 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         draw: () => drawPlayerAvatar(ctx, playerScreenX, playerScreenY, curDir, curMoving, curWalkFrame)
       });
 
-      // Sort entities by Y coordinate to achieve authentic 2.5D depth
+      // Sort entities by Y coordinate for authentic 2.5D depth
       entities.sort((a, b) => a.y - b.y);
-
-      // Render sorted entities
       entities.forEach(ent => ent.draw());
 
-      // 3. Subtle Quest-Marker Beacons above undiscovered core landmarks
+      // 5. Smooth Day/Night Lighting Wash
+      atmosphere.drawLightingOverlay(ctx, width, height, nightFactor);
+
+      // 6. Extra warm glowing lantern halos layered ON TOP of night shade so lanterns feel magical
+      if (nightFactor > 0.15) {
+        tileMap.decorations.forEach(dec => {
+          if (dec.type !== 'lantern' && dec.type !== 'stoneLantern') return;
+          const lx = Math.round(dec.x * TILE_SIZE - camX) + 16;
+          const ly = Math.round(dec.y * TILE_SIZE - camY) + 10;
+          if (lx < -60 || lx > width + 60 || ly < -60 || ly > height + 60) return;
+          const r = dec.type === 'stoneLantern' ? 42 : 46;
+          const g = ctx.createRadialGradient(lx, ly, 2, lx, ly, r);
+          g.addColorStop(0, `rgba(254, 240, 138, ${0.38 * nightFactor})`);
+          g.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(lx, ly, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 7. Ambient Foreground Particles (Sakura petals, Butterflies in Day, Fireflies in Night)
+      atmosphere.drawForegroundParticles(ctx, camX, camY, width, height, tick, nightFactor);
+
+      // 8. Subtle Quest-Marker Beacons above undiscovered CORE landmarks ONLY (hidden shrine stays secret!)
       CORE_LANDMARK_IDS.forEach(id => {
         if (curDiscovered.has(id) || curNearby?.id === id) return;
         const zone = INTERACTIVE_ZONES.find(z => z.id === id);
@@ -302,37 +397,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.restore();
       });
 
-      // 4. Render Ambient Floating Fireflies / Golden Pollen
-      particlesRef.current.forEach(p => {
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        if (p.y < 0) p.y = worldH;
-        if (p.x < 0) p.x = worldW;
-        if (p.x > worldW) p.x = 0;
-
-        const px = p.x - camX;
-        const py = p.y - camY;
-
-        if (px >= -20 && px <= width + 20 && py >= -20 && py <= height + 20) {
-          const pulse = 0.5 + Math.sin(tick * p.pulseSpeed) * 0.4;
-          ctx.fillStyle = `rgba(253, 224, 71, ${p.alpha * pulse})`;
-          ctx.fillRect(px, py, p.size, p.size);
-        }
-      });
-
-      // 5. Warm Cozy Dusk / Afternoon Ambient Tint (Stardew-inspired golden hour)
-      ctx.save();
-      const vignette = ctx.createRadialGradient(
-        width / 2, height / 2, Math.min(width, height) * 0.3,
-        width / 2, height / 2, Math.max(width, height) * 0.7
-      );
-      vignette.addColorStop(0, 'rgba(251, 191, 36, 0.04)'); // soft warm amber center
-      vignette.addColorStop(1, 'rgba(30, 27, 75, 0.28)'); // muted dusk edges
-      ctx.fillStyle = vignette;
-      ctx.fillRect(0, 0, width, height);
-      ctx.restore();
-
-      // 6. Draw Interaction Prompt Bubble if near a landmark
+      // 9. Interaction Prompt Bubble if near any landmark or secret ideal tablet
       if (curNearby) {
         const triggerCenterPx = curNearby.triggerX * TILE_SIZE + 16;
         const triggerCenterPy = curNearby.triggerY * TILE_SIZE;

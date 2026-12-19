@@ -18,9 +18,31 @@ export interface InteractiveZone {
   icon: string;
   badgeText: string;
   description: string;
+  hidden?: boolean; // hidden secret landmarks don't show on main HUD/Guidepost
+  idealId?: IdealId; // set for Hall of Ideals inscriptions
 }
 
-export type ModalType = 
+export type IdealId =
+  | 'hope'
+  | 'willpower'
+  | 'moral-justice'
+  | 'destiny'
+  | 'courage'
+  | 'purpose'
+  | 'resilience';
+
+export interface IdealEntry {
+  id: IdealId;
+  title: string;
+  tagline: string;
+  message: string;
+  accent: string;
+  symbol: string;
+}
+
+export type TimeMode = 'day' | 'night';
+
+export type ModalType =
   | 'none'
   | 'about'
   | 'projects'
@@ -32,6 +54,9 @@ export type ModalType =
   | 'pond'
   | 'signpost'
   | 'jukebox'
+  | 'waterfall'
+  | 'shrine'
+  | 'ideal'
   | 'easterEgg';
 
 export interface Project {
@@ -44,6 +69,7 @@ export interface Project {
   githubUrl?: string; // Optional if not available
   demoUrl?: string; // Optional if not deployed
   featured: boolean;
+  badgeLabel?: string; // Optional exact label (e.g. "Sem3-4 Mini Project")
   status: 'Completed' | 'In Development' | 'Concept / Prototype';
   pixelArtIcon: 'ai-eye' | 'mentor' | 'census' | 'potion' | 'college' | 'lock';
 }
@@ -51,6 +77,7 @@ export interface Project {
 export interface SkillCategory {
   category: string;
   description: string;
+  tierLabel?: string;
   skills: {
     name: string;
     description: string;
@@ -64,7 +91,7 @@ export interface Achievement {
   title: string;
   organization: string;
   date: string;
-  statusType: 'Participation' | 'Finalist / Selection' | 'Registered' | 'Winner';
+  statusType: 'Participation' | 'Finalist / Selection' | 'Volunteering' | 'Team Member' | 'Registered' | 'Winner';
   statusLabel: string;
   description: string;
   tags: string[];
@@ -82,6 +109,15 @@ export interface Certificate {
   skillsCovered: string[];
 }
 
+export interface OngoingProgram {
+  id: string;
+  title: string;
+  organization: string;
+  statusLabel: string;
+  description: string;
+  tags: string[];
+}
+
 export interface ProfileData {
   name: string;
   role: string;
@@ -93,6 +129,9 @@ export interface ProfileData {
     institution: string;
     location: string;
     status: string;
+    year?: string;
+    minor?: string;
+    cgpa?: string;
   };
   socialLinks: {
     github: string;

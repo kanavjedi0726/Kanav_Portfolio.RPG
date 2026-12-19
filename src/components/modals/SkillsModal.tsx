@@ -92,9 +92,16 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({ onClose }) => {
         </div>
 
         {/* Active Category Description */}
-        <div className="bg-[#1f1d2e] border-l-4 border-[#c084fc] px-4 py-2.5 rounded-r-xl text-xs text-[#dcd7eb]">
-          <p className="font-semibold text-[#f7edd0] mb-0.5">{skillsData[activeTab].category}</p>
-          <p className="text-[#a5a0b8]">{skillsData[activeTab].description}</p>
+        <div className="bg-[#1f1d2e] border-l-4 border-[#c084fc] px-4 py-2.5 rounded-r-xl text-xs text-[#dcd7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p className="font-semibold text-[#f7edd0] mb-0.5">{skillsData[activeTab].category}</p>
+            <p className="text-[#a5a0b8]">{skillsData[activeTab].description}</p>
+          </div>
+          {skillsData[activeTab].tierLabel && (
+            <span className="text-[10px] font-mono px-2.5 py-1 rounded-lg bg-[#161522] border border-[#c084fc]/40 text-[#e9d5ff] flex-shrink-0 self-start sm:self-center">
+              {skillsData[activeTab].tierLabel}
+            </span>
+          )}
         </div>
 
         {/* Skill Node Grid */}
@@ -122,10 +129,18 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({ onClose }) => {
                 </p>
               </div>
 
-              {/* Runic node connector accent */}
-              <div className="mt-3 pt-2 border-t border-[#2e2a3f] flex items-center justify-between text-[10px] font-mono text-[#6d6682]">
-                <span>Node Active</span>
-                <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
+              {/* Honest RPG tier footer */}
+              <div className="mt-3 pt-2 border-t border-[#2e2a3f] flex items-center justify-between text-[10px] font-mono text-[#8e88a4]">
+                <span>Level: <span className="text-[#dcd7eb]">{skill.tag}</span></span>
+                <span className={`w-2 h-2 rounded-full ${
+                  skill.tag === 'Primary'
+                    ? 'bg-[#fbb938]'
+                    : skill.tag === 'Beginner'
+                    ? 'bg-[#38bdf8]'
+                    : skill.tag === 'Exploring' || skill.tag === 'Studying'
+                    ? 'bg-[#c084fc]'
+                    : 'bg-[#4ade80]'
+                }`} />
               </div>
             </div>
           ))}
@@ -133,7 +148,7 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({ onClose }) => {
 
         {/* Note on Skill Progression */}
         <div className="pt-2 border-t border-[#312e44] text-center text-xs text-[#8f88a8] font-mono">
-          <span>* Skill progression is continuous and grounded in verified academic and project experience.</span>
+          <span>* Honest snapshot: C & C++ are primary; Python & JavaScript are beginner-level; other tools reflect coursework and project exposure.</span>
         </div>
 
       </div>

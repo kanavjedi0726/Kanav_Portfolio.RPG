@@ -1,22 +1,18 @@
 import { Project } from '../types';
 
 /**
- * Projects data for Kanav Lodha's Developer Portfolio.
- * Prioritized order:
- * 1. PotionCheck AI — Ingredient Analyzer
- * 2. CampusVoice — College Complaint Management System
- * 3. XTunnel — In Progress
- * 4. Genuine additional projects from the repository
+ * Projects collection for Kanav Lodha's Developer Portfolio (Phase 2).
+ * Only verified repositories, live demos, and accurate descriptions.
  */
 export const projectsData: Project[] = [
   {
     id: 'potion-check',
     title: 'PotionCheck AI — Ingredient Analyzer',
     category: 'AI',
-    oneLiner: 'An intelligent ingredient analysis tool built for the HackWarts Hackathon to scan and evaluate product formulations.',
-    description: 'Created during the HackWarts Hackathon (repository: Hackawarts-Project), PotionCheck AI analyzes complex ingredient lists using AI heuristics to highlight potential allergens, chemical additives, and easy-to-read safety insights.',
-    technologies: ['AI / Heuristics', 'Python', 'Web Interface', 'Hackathon Project'],
-    githubUrl: 'https://github.com/kanavjedi0726/Hackawarts-Project',
+    oneLiner: 'Barcode-based nutrition and ingredient analysis powered by a FastAPI backend, pytesseract OCR, and Gemini API.',
+    description: 'Built to scan and interpret food product labels quickly. Combines barcode-based nutrition and ingredient lookup with OCR via pytesseract, a FastAPI backend, and Gemini API integration to translate complex ingredient lists into readable insights.',
+    technologies: ['FastAPI', 'Python', 'pytesseract OCR', 'Gemini API', 'Barcode Analysis'],
+    githubUrl: 'https://github.com/kanavjedi0726/PotionCheck-AI-Ingredient-Analyzer',
     demoUrl: undefined,
     featured: true,
     status: 'Completed',
@@ -25,28 +21,15 @@ export const projectsData: Project[] = [
   {
     id: 'campus-voice',
     title: 'CampusVoice — College Complaint Management System',
-    category: 'Web Development',
-    oneLiner: 'A centralized campus portal for student grievance submission, category routing, and transparent status tracking.',
-    description: 'A structured web solution designed to streamline campus-level complaint handling. Supports categorized ticket submissions, department routing, status tracking, and clearer accountability between students and administration.',
-    technologies: ['Web Application', 'Database Design', 'CRUD Operations', 'Authentication'],
-    githubUrl: undefined,
-    demoUrl: undefined,
-    featured: true,
-    status: 'Concept / Prototype',
-    pixelArtIcon: 'college'
-  },
-  {
-    id: 'xtunnel-messenger',
-    title: 'XTunnel — Secure Messaging Platform',
     category: 'Systems & Security',
-    oneLiner: 'An in-progress secure messaging project exploring cryptographic concepts, sockets, and reliable data structures.',
-    description: 'Currently in progress as an exploration into peer-to-peer communication, encryption fundamentals, network sockets, and queue-based data structures for understanding how private messaging behaves under real-world network constraints.',
-    technologies: ['Cryptography Fundamentals', 'Network Sockets', 'Data Structures', 'C++ / Python'],
-    githubUrl: undefined,
+    oneLiner: 'College complaint management platform featuring upvotes/downvotes, comments, authority routing, and 48/48 passing tests.',
+    description: 'A structured campus grievance platform supporting upvotes/downvotes, comments, and authority routing. Built around classic data structures — Max Heap, Hash Table, Escalation Graph, Doubly Linked List, and Stack — with 48/48 tests passed.',
+    technologies: ['Max Heap', 'Hash Table', 'Escalation Graph', 'Doubly Linked List', 'Stack', '48/48 Tests'],
+    githubUrl: 'https://github.com/kanavjedi0726/CampusVoice-College-Complaint-Management',
     demoUrl: undefined,
     featured: true,
-    status: 'In Development',
-    pixelArtIcon: 'lock'
+    status: 'Completed',
+    pixelArtIcon: 'college'
   },
   {
     id: 'census-2027',
@@ -57,7 +40,7 @@ export const projectsData: Project[] = [
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     githubUrl: 'https://github.com/kanavjedi0726/Census-2027',
     demoUrl: 'https://census-2027-smoky.vercel.app',
-    featured: false,
+    featured: true,
     status: 'Completed',
     pixelArtIcon: 'census'
   },
@@ -65,26 +48,40 @@ export const projectsData: Project[] = [
     id: 'civiclens-ai',
     title: 'CivicLens AI',
     category: 'AI',
-    oneLiner: 'An AI-oriented civic technology initiative focused on improving civic issue awareness and community reporting.',
-    description: 'Explores the intersection of computer vision, natural language processing, and civic governance to facilitate structured reporting and categorization of local infrastructure concerns.',
-    technologies: ['AI / Machine Learning', 'Python', 'API Integrations'],
+    oneLiner: 'A Prompt Wars × ADYPU prototype exploring AI-assisted civic issue awareness and reporting.',
+    description: 'Created as a prototype for Prompt Wars × ADYPU to explore how AI could help organize and surface civic issue reports. This is an experimental event prototype rather than a production-ready application.',
+    technologies: ['Prompt Engineering', 'AI Prototype', 'Prompt Wars × ADYPU'],
     githubUrl: undefined,
     demoUrl: undefined,
     featured: false,
-    status: 'In Development',
+    status: 'Concept / Prototype',
     pixelArtIcon: 'ai-eye'
   },
   {
     id: 'mentorforge-ai',
     title: 'MentorForge AI',
     category: 'AI',
-    oneLiner: 'An AI-driven mentoring platform concept aimed at guiding students through personalized skill growth.',
-    description: 'An educational technology concept using AI models to structure personalized learning pathways, suggest relevant study materials, and help learners track technical milestones.',
-    technologies: ['AI Assistance', 'Prompt Engineering', 'Full Stack Framework'],
+    oneLiner: 'An AI-driven mentoring platform concept aimed at guiding students through structured skill growth.',
+    description: 'Currently a concept / work in progress exploring how AI models could help outline personalized learning paths, suggest study materials, and support milestone tracking for students.',
+    technologies: ['AI Assistance', 'Prompt Engineering', 'Concept Design'],
     githubUrl: undefined,
     demoUrl: undefined,
     featured: false,
     status: 'In Development',
     pixelArtIcon: 'mentor'
+  },
+  {
+    id: 'xtunnel-messenger',
+    title: 'XTunnel — Secure Messaging Platform',
+    category: 'Systems & Security',
+    oneLiner: 'A Sem3-4 academic mini project exploring cryptographic protocols, network sockets, and queue-based data structures.',
+    description: 'A software architecture exploration in peer-to-peer data transmission, custom encryption protocols, and queue-based data structures to understand how confidential communications behave under network constraints.',
+    technologies: ['Cryptography Fundamentals', 'Network Sockets', 'Data Structures', 'C++ / Python'],
+    githubUrl: 'https://github.com/kanavjedi0726/XTunnel',
+    demoUrl: undefined,
+    featured: false,
+    badgeLabel: 'Sem3-4 Mini Project',
+    status: 'In Development',
+    pixelArtIcon: 'lock'
   }
 ];

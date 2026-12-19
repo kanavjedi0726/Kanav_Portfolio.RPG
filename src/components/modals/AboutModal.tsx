@@ -1,5 +1,6 @@
 import React from 'react';
 import { DialoguePanel } from '../DialoguePanel';
+import { PixelPortrait } from '../PixelPortrait';
 import { profileData } from '../../data/profile';
 import { GraduationCap, MapPin, Heart, Sparkles, BookOpen, Code, Github, Linkedin, Music, Sun, Users, Orbit, Gamepad2, Guitar } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
@@ -25,37 +26,47 @@ export const AboutModal: React.FC<AboutModalProps> = ({
     >
       <div className="space-y-6">
         
-        {/* Welcome Greeting Box */}
-        <div className="bg-[#242236] border-2 border-[#4a4458] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5 shadow-pixel">
-          {/* Avatar representation: Curly black hair & Yellow Hoodie */}
-          <div className="w-20 h-20 rounded-2xl bg-[#1b1a27] border-2 border-[#fbb938] flex flex-col items-center justify-center p-2 shadow-pixel-sm flex-shrink-0">
-            {/* Curly hair */}
-            <div className="w-7 h-4 bg-[#18181b] rounded-t-md relative">
-              <div className="absolute -top-1 left-1 w-2 h-1 bg-[#18181b] rounded-full" />
-              <div className="absolute -top-1 right-1 w-2 h-1 bg-[#18181b] rounded-full" />
-            </div>
-            {/* Face */}
-            <div className="w-5 h-4 bg-[#fcd3ad] flex items-center justify-center gap-1">
-              <div className="w-1 h-1 bg-[#1e1b4b]" />
-              <div className="w-1 h-1 bg-[#1e1b4b]" />
-            </div>
-            {/* Yellow Hoodie */}
-            <div className="w-8 h-6 bg-[#f59e0b] rounded-sm relative flex justify-center">
-              <div className="w-2 h-1 bg-[#fbbf24] rounded-full -top-0.5" />
-              <div className="w-4 h-2 bg-[#d97706] rounded-[2px] mt-3" />
-            </div>
-            {/* Blue pants */}
-            <div className="flex gap-1">
-              <div className="w-3 h-3 bg-[#2563eb]" />
-              <div className="w-3 h-3 bg-[#2563eb]" />
-            </div>
+        {/* Retro RPG Character Card */}
+        <div className="bg-[#242236] border-2 border-[#fbb938]/70 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5 shadow-pixel-gold relative overflow-hidden">
+          {/* Corner pixel accents */}
+          <div className="absolute top-2 left-2 w-2.5 h-2.5 border-t-2 border-l-2 border-[#fbb938]/70 pointer-events-none" />
+          <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t-2 border-r-2 border-[#fbb938]/70 pointer-events-none" />
+          <div className="absolute bottom-2 left-2 w-2.5 h-2.5 border-b-2 border-l-2 border-[#fbb938]/70 pointer-events-none" />
+          <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b-2 border-r-2 border-[#fbb938]/70 pointer-events-none" />
+
+          {/* Custom Pixel-Art Character Portrait */}
+          <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
+            <PixelPortrait size={116} />
+            <span className="font-pixel text-[9px] text-[#fbb938] tracking-widest uppercase">
+              LV. CSE
+            </span>
           </div>
 
-          <div className="text-center sm:text-left flex-1">
-            <h3 className="font-pixel text-base sm:text-lg text-[#fbb938] mb-2">
-              Hey, I'm {profileData.name}!
-            </h3>
-            <p className="text-sm text-[#f7edd0] leading-relaxed font-sans">
+          <div className="text-center sm:text-left flex-1 space-y-2.5">
+            <div>
+              <h3 className="font-pixel text-sm sm:text-base text-[#fbb938] tracking-wider uppercase">
+                {profileData.name}
+              </h3>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-1.5 text-[11px] font-mono">
+                <span className="px-2 py-0.5 rounded bg-[#181624] border border-[#4a4458] text-[#dcd7eb]">
+                  {profileData.education.year ?? 'Undergraduate'} • B.Tech CSE
+                </span>
+                <span className="px-2 py-0.5 rounded bg-[#181624] border border-[#4a4458] text-[#93c5fd]">
+                  ADYPU, Pune
+                </span>
+                {profileData.education.minor && (
+                  <span className="px-2 py-0.5 rounded bg-[#181624] border border-[#c084fc]/50 text-[#e9d5ff]">
+                    Minor: {profileData.education.minor}
+                  </span>
+                )}
+                {profileData.education.cgpa && (
+                  <span className="px-2 py-0.5 rounded bg-[#181624] border border-[#4ade80]/50 text-[#86efac]">
+                    1st-Yr CGPA: {profileData.education.cgpa}
+                  </span>
+                )}
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-[#f7edd0] leading-relaxed font-sans">
               {profileData.bioIntro}
             </p>
           </div>
@@ -75,6 +86,17 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             <p className="text-xs text-[#a5a0b8] mb-2">
               {profileData.education.institution}
             </p>
+            <div className="space-y-1 text-xs text-[#dcd7eb] mb-2.5 font-mono">
+              {profileData.education.year && (
+                <p>Year: <span className="text-[#fbb938]">{profileData.education.year}</span></p>
+              )}
+              {profileData.education.minor && (
+                <p>Minor: <span className="text-[#c084fc]">{profileData.education.minor}</span></p>
+              )}
+              {profileData.education.cgpa && (
+                <p>First-year CGPA: <span className="text-[#4ade80]">{profileData.education.cgpa}</span></p>
+              )}
+            </div>
             <div className="flex items-center gap-2 text-xs text-[#8f88a8]">
               <MapPin className="w-3.5 h-3.5 text-[#fbb938]" />
               <span>{profileData.education.location}</span>

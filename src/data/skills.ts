@@ -1,62 +1,62 @@
 import { SkillCategory } from '../types';
 
 /**
- * Skills data for Kanav's Developer Portfolio.
- * Categorized into RPG skill trees without arbitrary fake percentages.
- * 
- * NOTE FOR KANAV:
- * - Feel free to add more technologies or adjust categories as your skills grow.
+ * Skill Monolith data for Kanav Lodha.
+ * Uses honest RPG-style tiers and categories grounded in real experience.
+ * No invented percentages or exaggerated proficiency claims.
  */
 export const skillsData: SkillCategory[] = [
   {
     category: "Programming Languages",
-    description: "Core languages used across coursework, algorithmic problem-solving, and projects.",
+    tierLabel: "Core & Beginner",
+    description: "C and C++ are my primary languages; Python and JavaScript are at a beginner level through coursework and projects.",
     skills: [
-      { name: "Python", description: "Primary language for AI experimentation, scripting, and backend prototypes", tag: "Primary", icon: "code" },
-      { name: "C / C++", description: "Academic foundation, data structures, and performance concepts", tag: "Core", icon: "cpu" },
-      { name: "JavaScript / TypeScript", description: "Modern web development and interactive UI applications", tag: "Frontend", icon: "braces" },
-      { name: "SQL", description: "Relational database querying and schema modeling", tag: "Data", icon: "database" },
-      { name: "HTML5 / CSS3", description: "Semantic web structure and modern responsive styling", tag: "Web", icon: "layout" }
+      { name: "C", description: "Primary language for academic foundations, structured logic, and core problem-solving", tag: "Primary", icon: "cpu" },
+      { name: "C++", description: "Primary language for data structures, algorithms, and systems mini-projects", tag: "Primary", icon: "code" },
+      { name: "Python", description: "Beginner-level experience with scripting, FastAPI backends, and AI prototypes", tag: "Beginner", icon: "flask" },
+      { name: "JavaScript", description: "Beginner-level familiarity used alongside React and web interfaces", tag: "Beginner", icon: "braces" }
     ]
   },
   {
-    category: "AI & Machine Learning",
-    description: "Emerging interest area focusing on practical application of modern AI paradigms.",
+    category: "Web Development",
+    tierLabel: "Hands-On Exposure",
+    description: "Frontend technologies used to build responsive student projects and this portfolio.",
     skills: [
-      { name: "Generative AI & LLMs", description: "Exploring prompt design, context management, and API integrations", tag: "Core", icon: "sparkles" },
-      { name: "Agentic Workflows", description: "Multi-step reasoning agents and tool-augmented AI architectures", tag: "Exploring", icon: "bot" },
-      { name: "API Integrations", description: "Connecting LLM endpoints (Gemini, Claude, OpenAI) to web interfaces", tag: "Applied", icon: "network" },
-      { name: "Applied Heuristics", description: "Domain-specific rule-based analysis (as used in PotionCheck)", tag: "Hackathon", icon: "flask" }
+      { name: "React", description: "Component-based interfaces and interactive UI workflows", tag: "Practical", icon: "atom" },
+      { name: "TypeScript", description: "Typed components and structured frontend codebases", tag: "Exposure", icon: "braces" },
+      { name: "HTML / CSS", description: "Semantic markup, layouts, and responsive styling basics", tag: "Foundational", icon: "layout" },
+      { name: "Tailwind CSS", description: "Utility-first styling used for rapid, consistent UI design", tag: "Practical", icon: "palette" }
     ]
   },
   {
-    category: "Web & Frontend Development",
-    description: "Building responsive, modern, user-friendly digital interfaces.",
+    category: "Backend & Databases",
+    tierLabel: "Foundational",
+    description: "Core backend tooling and database fundamentals explored in project builds.",
     skills: [
-      { name: "React.js", description: "Component-driven reactive user interfaces with state management", tag: "Framework", icon: "atom" },
-      { name: "Tailwind CSS", description: "Utility-first rapid UI styling with pixel-perfect control", tag: "Styling", icon: "palette" },
-      { name: "Vite", description: "Next-generation frontend tooling and fast development bundling", tag: "Tooling", icon: "zap" },
-      { name: "HTML Canvas & Game Loops", description: "2D rendering, sprite animation, and interactive grid engines", tag: "Interactive", icon: "gamepad" },
-      { name: "Responsive UI/UX", description: "Designing accessible interfaces that scale across mobile and desktop", tag: "Design", icon: "smartphone" }
+      { name: "FastAPI", description: "Used to build API routes and integrations for PotionCheck AI", tag: "Project Use", icon: "zap" },
+      { name: "PostgreSQL", description: "Relational database fundamentals, tables, and basic queries", tag: "Fundamentals", icon: "database" }
     ]
   },
   {
-    category: "Developer Tools & Platforms",
-    description: "Daily development workflow, version control, and hosting tools.",
+    category: "Tools",
+    tierLabel: "Daily Workflow",
+    description: "Essential version control and collaboration workflow tools.",
     skills: [
-      { name: "Git & GitHub", description: "Branching, collaborative PRs, commit hygiene, and repository management", tag: "Essential", icon: "git-branch" },
-      { name: "Vercel", description: "Continuous deployment and hosting for modern frontend applications", tag: "Deployment", icon: "cloud" },
-      { name: "VS Code", description: "Configured IDE workflow with linting and extension ecosystems", tag: "Environment", icon: "terminal" },
-      { name: "RESTful API Integration", description: "Client-side data fetching, asynchronous states, and JSON pipelines", tag: "Architecture", icon: "radio" }
+      { name: "Git", description: "Tracking changes, branching, and basic version control workflows", tag: "Workflow", icon: "git-branch" },
+      { name: "GitHub", description: "Hosting repositories, collaborating on hackathons, and managing projects", tag: "Workflow", icon: "cloud" }
     ]
   },
   {
-    category: "Collaboration & Hackathon Execution",
-    description: "Soft skills honed through competitive hackathons and engineering sprints.",
+    category: "Areas of Exploration",
+    tierLabel: "Learning Quests",
+    description: "Active technical domains I am currently studying and experimenting with.",
     skills: [
-      { name: "Rapid Prototyping", description: "Turning abstract problem statements into working MVPs under time limits", tag: "Hackathon", icon: "clock" },
-      { name: "Cross-Disciplinary Teamwork", description: "Coordinating with teammates, pitching solutions, and dividing modules", tag: "Soft Skill", icon: "users" },
-      { name: "Technical Documentation", description: "Creating clear READMEs, project summaries, and architectural diagrams", tag: "Communication", icon: "book-open" }
+      { name: "Generative AI", description: "Prompting, API integrations, and practical GenAI tools", tag: "Exploring", icon: "sparkles" },
+      { name: "AI Agents", description: "Learning agentic workflows and tool-augmented reasoning", tag: "Exploring", icon: "bot" },
+      { name: "Backend Development", description: "Designing cleaner APIs, validation, and data flows", tag: "Exploring", icon: "radio" },
+      { name: "Web Development", description: "Improving accessibility, responsiveness, and UI clarity", tag: "Exploring", icon: "smartphone" },
+      { name: "Data Structures & Algorithms", description: "Building strong problem-solving intuition through practice and projects", tag: "Studying", icon: "cpu" },
+      { name: "Cybersecurity & Networking", description: "Exploring sockets, secure communication, and networking fundamentals", tag: "Exploring", icon: "network" }
     ]
   }
 ];

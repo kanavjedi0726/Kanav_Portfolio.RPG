@@ -24,8 +24,8 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({ onClose })
 
         {/* Intro */}
         <p className="text-xs sm:text-sm text-[#dcd7eb] pb-3 border-b border-[#3c3749]">
-          A record of hackathons, code sprints, and technical events Kanav has competed in.
-          Status types reflect verified participation and registration milestones.
+          A record of hackathons, campus roles, and volunteering activities.
+          Finalist selections, participation, team roles, and volunteering are clearly distinguished.
         </p>
 
         {/* Split layout: List of Badges on Left, Detailed View on Right */}
@@ -72,6 +72,10 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({ onClose })
                           ? 'bg-[#facc15]/20 border-[#facc15] text-[#facc15]'
                           : item.statusType === 'Finalist / Selection'
                           ? 'bg-[#a855f7]/20 border-[#a855f7] text-[#c084fc]'
+                          : item.statusType === 'Team Member'
+                          ? 'bg-[#0ea5e9]/20 border-[#38bdf8] text-[#7dd3fc]'
+                          : item.statusType === 'Volunteering'
+                          ? 'bg-[#ec4899]/20 border-[#f472b6] text-[#f9a8d4]'
                           : item.statusType === 'Participation'
                           ? 'bg-[#3b82f6]/20 border-[#3b82f6] text-[#60a5fa]'
                           : 'bg-[#6b7280]/20 border-[#6b7280] text-[#9ca3af]'

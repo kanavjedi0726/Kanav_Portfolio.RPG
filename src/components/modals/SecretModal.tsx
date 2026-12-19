@@ -1,11 +1,12 @@
 import React from 'react';
 import { DialoguePanel } from '../DialoguePanel';
-import { Compass, Waves, ArrowRight } from 'lucide-react';
+import { Compass, Waves, ArrowRight, Sparkles } from 'lucide-react';
 import { ModalType } from '../../types';
 import { soundManager } from '../../utils/sound';
 
 interface SecretModalProps {
-  type: 'pond' | 'signpost';
+  type: 'pond' | 'signpost' | 'waterfall' | 'shrine';
+  discoveredIdealsCount?: number;
   onClose: () => void;
   onNavigate?: (modal: ModalType) => void;
 }
@@ -19,13 +20,18 @@ const GUIDE_DESTINATIONS: { id: ModalType; direction: string; label: string; col
   { id: 'contact', direction: 'South Entrance', label: 'Village Postbox (Contact)', color: 'text-[#f43f5e]' },
 ];
 
-export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose, onNavigate }) => {
+export const SecretModal: React.FC<SecretModalProps> = ({
+  type,
+  discoveredIdealsCount = 0,
+  onClose,
+  onNavigate
+}) => {
   if (type === 'pond') {
     return (
       <DialoguePanel
         title="The Whispering Lotus Pond"
-        badgeText="Secret Spot"
-        subtitle="A Peaceful Reflection on Craft"
+        badgeText="Peaceful Spot"
+        subtitle="A Quiet Reflection on Craft"
         onClose={onClose}
         maxWidth="max-w-md"
       >
@@ -40,6 +46,59 @@ export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose, onNavig
 
           <div className="p-3 bg-[#171624] rounded-xl border border-[#312e44] text-xs text-[#a5a0b8] font-mono">
             <span>You take a calm breath. Stamina restored! ✨</span>
+          </div>
+        </div>
+      </DialoguePanel>
+    );
+  }
+
+  if (type === 'waterfall') {
+    return (
+      <DialoguePanel
+        title="Mountain Cascade Overlook"
+        badgeText="Scenic View"
+        subtitle="Where the Valley Stream Begins"
+        onClose={onClose}
+        maxWidth="max-w-md"
+      >
+        <div className="space-y-4 text-center">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#123247] border-2 border-[#7dd3fc] flex items-center justify-center text-[#7dd3fc] shadow-pixel">
+            <Waves className="w-8 h-8 animate-pulse" />
+          </div>
+
+          <p className="text-sm text-[#f7edd0] leading-relaxed italic">
+            "Cold mountain water rushes down into the valley below, feeding the lotus pond and carrying away the noise of the day."
+          </p>
+
+          <div className="p-3 bg-[#171624] rounded-xl border border-[#312e44] text-xs text-[#a5a0b8] font-mono">
+            <span>Cool mist brushes your face. Look west along the stone path for something quiet in the hills.</span>
+          </div>
+        </div>
+      </DialoguePanel>
+    );
+  }
+
+  if (type === 'shrine') {
+    return (
+      <DialoguePanel
+        title="The Hall of Ideals"
+        badgeText="Hidden Sanctuary"
+        subtitle="A Quiet Place on the Mountain"
+        onClose={onClose}
+        maxWidth="max-w-md"
+      >
+        <div className="space-y-4 text-center">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#2a1d24] border-2 border-[#f472b6] flex items-center justify-center text-[#fbcfe8] shadow-pixel">
+            <Sparkles className="w-8 h-8" />
+          </div>
+
+          <p className="text-sm text-[#f7edd0] leading-relaxed italic">
+            "Above the rushing water and drifting petals stand seven quiet stones — reminders of the values worth carrying through every season."
+          </p>
+
+          <div className="p-3 bg-[#171624] rounded-xl border border-[#312e44] text-xs text-[#a5a0b8] font-mono flex items-center justify-between">
+            <span>Ideals discovered:</span>
+            <span className="text-[#fbb938] font-bold">{discoveredIdealsCount} / 7</span>
           </div>
         </div>
       </DialoguePanel>
@@ -80,6 +139,10 @@ export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose, onNavig
             </li>
           ))}
         </ul>
+
+        <p className="pt-2 border-t border-[#312e44] text-[10px] text-[#8f88a8] font-mono text-center italic">
+          Rumors speak of a mountain waterfall and quiet trails to the north.
+        </p>
       </div>
     </DialoguePanel>
   );

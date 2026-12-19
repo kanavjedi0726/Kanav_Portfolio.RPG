@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { generateWorldMap } from './game/mapData';
 import { useGameLoop } from './game/useGameLoop';
-import { ModalType } from './types';
+import { IdealId, ModalType } from './types';
+import { IDEALS_DATA } from './game/ideals';
 import { GameCanvas } from './components/GameCanvas';
 import { GameControls } from './components/GameControls';
 import { HUD } from './components/HUD';
@@ -18,15 +19,22 @@ import { ContactModal } from './components/modals/ContactModal';
 import { SettingsModal } from './components/modals/SettingsModal';
 import { SecretModal } from './components/modals/SecretModal';
 import { JukeboxModal } from './components/modals/JukeboxModal';
+import { IdealModal } from './components/modals/IdealModal';
 
 export const App: React.FC = () => {
   // App views
   const [showIntro, setShowIntro] = useState<boolean>(true);
   const [isRecruiterMode, setIsRecruiterMode] = useState<boolean>(false);
   const [activeModal, setActiveModal] = useState<ModalType>('none');
+  const [selectedIdealId, setSelectedIdealId] = useState<IdealId>('hope');
   
   // Track discovered portfolio landmarks
   const [discoveredZones, setDiscoveredZones] = useState<Set<string>>(new Set());
+
+  const discoveredIdealsCount = useMemo(
+    () => IDEALS_DATA.filter(i => discoveredZones.has(`ideal-${i.id}`)).length,
+    [discoveredZones]
+  );
 
   // Generate world map data once
   const tileMap = useMemo(() => generateWorldMap(), []);
@@ -49,6 +57,13 @@ export const App: React.FC = () => {
     setActiveModal(modal);
   }, [handleDiscoverZone]);
 
+  // Open an Ideal inscription inside the hidden Hall of Ideals
+  const handleOpenIdeal = useCallback((idealId: IdealId) => {
+    setSelectedIdealId(idealId);
+    handleDiscoverZone(`ideal-${idealId}`);
+    setActiveModal('ideal');
+  }, [handleDiscoverZone]);
+
   // Game loop hook
   const {
     playerPos,
@@ -63,6 +78,7 @@ export const App: React.FC = () => {
     activeModal,
     setActiveModal,
     onDiscoverZone: handleDiscoverZone,
+    onOpenIdeal: handleOpenIdeal,
     isGameActive: !showIntro && !isRecruiterMode
   });
 
@@ -175,11 +191,20 @@ export const App: React.FC = () => {
         <JukeboxModal onClose={() => setActiveModal('none')} />
       )}
 
-      {(activeModal === 'pond' || activeModal === 'signpost') && (
+      {(activeModal === 'pond' || activeModal === 'signpost' || activeModal === 'waterfall' || activeModal === 'shrine') && (
         <SecretModal
           type={activeModal}
+          discoveredIdealsCount={discoveredIdealsCount}
           onClose={() => setActiveModal('none')}
           onNavigate={handleOpenModal}
+        />
+      )}
+
+      {activeModal === 'ideal' && (
+        <IdealModal
+          idealId={selectedIdealId}
+          discoveredIdealsCount={discoveredIdealsCount}
+          onClose={() => setActiveModal('none')}
         />
       )}
 

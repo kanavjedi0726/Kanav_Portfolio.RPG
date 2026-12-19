@@ -1,4 +1,4 @@
-import { TILE_SIZE } from './constants';
+import { TILE_SIZE, WORLD_OFFSET_X, WORLD_OFFSET_Y } from './constants';
 import { Direction } from '../types';
 
 /**
@@ -84,7 +84,11 @@ export function drawTile(
       ctx.fillRect(screenX + 18, screenY + 21 - waveOffset, 7, 1);
 
       // Detailed Multi-Layered Lotus Blossom on Select Lilypads
-      if ((col === 20 && row === 15) || (col === 23 && row === 17) || (col === 21 && row === 17)) {
+      if (
+        (col === 20 + WORLD_OFFSET_X && row === 15 + WORLD_OFFSET_Y) ||
+        (col === 23 + WORLD_OFFSET_X && row === 17 + WORLD_OFFSET_Y) ||
+        (col === 21 + WORLD_OFFSET_X && row === 17 + WORLD_OFFSET_Y)
+      ) {
         const lx = screenX + 16;
         const ly = screenY + 16 + Math.sin(tick * 0.03 + col) * 1.5;
 

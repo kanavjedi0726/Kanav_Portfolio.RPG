@@ -2,24 +2,27 @@ import { ProfileData } from '../types';
 
 /**
  * Personal profile details for Kanav Lodha.
- * Edit this file to update bio, social links, contact email, and hobbies.
+ * Updated in Phase 2 with verified academic details.
  */
 export const profileData: ProfileData = {
   name: "Kanav Lodha",
-  role: "B.Tech CSE Student & Aspiring Software Developer",
+  role: "Second Year B.Tech CSE Student",
   tagline: "A developer's journey, one pixel at a time.",
-  bioIntro: "Hey, I'm Kanav Lodha! I'm a B.Tech CSE student at ADYPU, Pune, interested in building practical software, exploring AI, and turning curious ideas into working projects.",
+  bioIntro: "Hey, I'm Kanav Lodha! I'm a Second Year B.Tech Computer Science Engineering student at ADYPU, Pune (Minor in AI & Data Science), building practical software, exploring AI, and turning curious ideas into working projects.",
   fullBio: [
-    "I'm currently pursuing my B.Tech in Computer Science and Engineering at Ajeenkya DY Patil University (ADYPU), Pune.",
-    "Most of my curiosity sits at the intersection of software development, practical Artificial Intelligence, and building clean web experiences people actually enjoy using.",
+    "I'm currently in my Second Year of B.Tech in Computer Science Engineering at Ajeenkya DY Patil University (ADYPU), Pune, with a Minor in Artificial Intelligence & Data Science (First-year CGPA: 8.0).",
+    "Most of my curiosity sits at the intersection of software development, data structures, backend engineering, and practical Artificial Intelligence.",
     "I enjoy jumping into hackathons, turning rough concepts into working prototypes under tight deadlines, teaming up with peers, and learning new tools along the way.",
     "When I'm not coding, you'll probably find me stargazing, rewatching Star Wars, gaming, picking up my guitar, or putting a good playlist on loop."
   ],
   education: {
-    degree: "B.Tech in Computer Science and Engineering",
-    institution: "Ajeenkya DY Patil University (ADYPU)",
+    degree: "B.Tech in Computer Science Engineering",
+    institution: "Ajeenkya DY Patil University (ADYPU), Pune",
     location: "Pune, Maharashtra, India",
-    status: "Undergraduate Student"
+    status: "Second Year Undergraduate",
+    year: "Second Year",
+    minor: "Artificial Intelligence & Data Science",
+    cgpa: "8.0"
   },
   socialLinks: {
     github: "https://github.com/kanavjedi0726",
@@ -27,11 +30,11 @@ export const profileData: ProfileData = {
     email: "kanavjedi17950@gmail.com"
   },
   interests: [
-    "Artificial Intelligence & Agentic Workflows",
-    "Full-Stack Web Development",
-    "Civic Technology & Practical Software",
-    "Hackathons & Rapid Prototyping",
-    "Creative Coding & Game Mechanics"
+    "Generative AI & AI Agents",
+    "Backend & Web Development",
+    "Data Structures & Algorithms",
+    "Cybersecurity & Networking",
+    "Hackathons & Rapid Prototyping"
   ],
   beyondTheCode: {
     paragraphs: [

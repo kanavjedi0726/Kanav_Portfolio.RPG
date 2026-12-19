@@ -4,12 +4,22 @@
  * Respects user mute preference (muted by default as per guidelines).
  */
 
+import { dayNightManager } from '../game/dayNight';
+
 class SoundManager {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = true; // Muted by default
+  private ambienceTimer: number | null = null;
 
   constructor() {
     // Sound is muted by default; user can unmute anytime
+    if (typeof window !== 'undefined') {
+      dayNightManager.subscribe(() => {
+        if (!this.isMuted) {
+          this.restartAmbience();
+        }
+      });
+    }
   }
 
   private initCtx() {
@@ -33,7 +43,57 @@ class SoundManager {
     if (!muted) {
       this.initCtx();
       this.playBlip();
+      this.restartAmbience();
+    } else {
+      this.stopAmbience();
     }
+  }
+
+  private stopAmbience() {
+    if (this.ambienceTimer !== null) {
+      window.clearInterval(this.ambienceTimer);
+      this.ambienceTimer = null;
+    }
+  }
+
+  private restartAmbience() {
+    this.stopAmbience();
+    if (this.isMuted || typeof window === 'undefined') return;
+    // Gentle periodic ambient cue: soft breeze note in Day, faint distant cricket in Night
+    this.ambienceTimer = window.setInterval(() => {
+      if (this.isMuted || !this.ctx || document.hidden) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        if (dayNightManager.isNight()) {
+          // Delicate distant cricket double-chirp
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(3800, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.006, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          gain.gain.linearRampToValueAtTime(0.005, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else {
+          // Soft airy breeze shimmer
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.0045, now + 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.62);
+        }
+      } catch {}
+    }, dayNightManager.isNight() ? 4200 : 5400);
   }
 
   public toggleMute(): boolean {

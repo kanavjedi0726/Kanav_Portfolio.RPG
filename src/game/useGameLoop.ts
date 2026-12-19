@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Direction, InteractiveZone, ModalType } from '../types';
+import { Direction, IdealId, InteractiveZone, ModalType } from '../types';
 import {
   TILE_SIZE,
   MAP_COLS,
@@ -18,6 +18,7 @@ interface UseGameLoopProps {
   activeModal: ModalType;
   setActiveModal: (modal: ModalType) => void;
   onDiscoverZone: (zoneId: string) => void;
+  onOpenIdeal: (idealId: IdealId) => void;
   isGameActive: boolean;
 }
 
@@ -26,6 +27,7 @@ export function useGameLoop({
   activeModal,
   setActiveModal,
   onDiscoverZone,
+  onOpenIdeal,
   isGameActive
 }: UseGameLoopProps) {
   // Player state (React state only updated when values actually change)
@@ -53,9 +55,13 @@ export function useGameLoop({
     if (currentZone) {
       soundManager.playInteract();
       onDiscoverZone(currentZone.id);
-      setActiveModal(currentZone.id as ModalType);
+      if (currentZone.idealId) {
+        onOpenIdeal(currentZone.idealId);
+      } else {
+        setActiveModal(currentZone.id as ModalType);
+      }
     }
-  }, [onDiscoverZone, setActiveModal]);
+  }, [onDiscoverZone, onOpenIdeal, setActiveModal]);
 
   // Clear stuck inputs whenever modal opens, game becomes inactive, or window loses focus
   useEffect(() => {

@@ -101,24 +101,24 @@ All personal information is strictly separated into dedicated files under `src/d
 
 ### 2. Projects (`src/data/projects.ts`)
 - Update live demo URLs, repository URLs, or descriptions for:
-  - `PotionCheck AI — Ingredient Analyzer` (Repo: `https://github.com/kanavjedi0726/Hackawarts-Project`)
-  - `CampusVoice — College Complaint Management System`
-  - `XTunnel — Secure Messaging Platform` (In Development)
+  - `PotionCheck AI — Ingredient Analyzer` (Repo: `https://github.com/kanavjedi0726/PotionCheck-AI-Ingredient-Analyzer`)
+  - `CampusVoice — College Complaint Management System` (Repo: `https://github.com/kanavjedi0726/CampusVoice-College-Complaint-Management`)
   - `Census 2027 Digital Enumeration Guide` (Live demo: `https://census-2027-smoky.vercel.app`, Repo: `https://github.com/kanavjedi0726/Census-2027`)
-  - `CivicLens AI`
-  - `MentorForge AI`
+  - `CivicLens AI` (Prompt Wars × ADYPU prototype)
+  - `MentorForge AI` (Concept / Work in Progress)
+  - `XTunnel — Secure Messaging Platform` (`Sem3-4 Mini Project`, Repo: `https://github.com/kanavjedi0726/XTunnel`)
 - Add new projects by appending objects to the `projectsData` array.
 
 ### 3. Skills (`src/data/skills.ts`)
-- Grouped into 5 skill trees: Programming Languages, AI & ML, Web Development, Developer Tools, Collaboration.
-- Add or edit skills with custom descriptive notes and category tags.
+- Grouped into 5 Skill Monolith categories: Programming Languages, Web Development, Backend & Databases, Tools, and Areas of Exploration.
+- Uses honest RPG-style level labels without fake percentages.
 
 ### 4. Hackathons & Activities (`src/data/achievements.ts`)
-- Clearly distinguishes between **Participation**, **Finalist / Selection**, and **Winner**.
+- Clearly distinguishes between **Finalist**, **Participation**, **Team Member**, and **Volunteering**.
 - Add dates, host organizations, and domain tags.
 
-### 5. Certificates (`src/data/certificates.ts`)
-- Add verification links to `credentialUrl` as certificates are issued or published online.
+### 5. Certificates & Ongoing Programs (`src/data/certificates.ts`)
+- Keeps completed credentials strictly separate from ongoing programs (e.g., Google Cloud Arcade Facilitator Program).
 
 ---
 
