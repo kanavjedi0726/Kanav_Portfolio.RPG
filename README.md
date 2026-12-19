@@ -31,10 +31,10 @@ A cozy, explorable 2D pixel-art RPG developer portfolio inspired by the warm atm
 | Landmark | Portfolio Section | Description |
 | :--- | :--- | :--- |
 | **Kanav's Cabin** (Location A) | **About Me** | Cozy cabin with chimney smoke, personal background, academic focus at ADYPU Pune, and aspirations. |
-| **Developer Workshop** (Location B) | **Projects** | Tech lab with glowing monitors; quest cards for CivicLens AI, MentorForge AI, Census 2027, PotionCheck, College Complaint System, and Xtunnel. |
+| **Developer Workshop** (Location B) | **Projects** | Tech lab with glowing monitors; quest cards for PotionCheck AI, CampusVoice, XTunnel, Census 2027, CivicLens AI, and MentorForge AI. |
 | **Skill Tree Monolith** (Location C) | **Technical Skills** | Ancient runic obelisk displaying skills across Languages, AI/ML, Frontend, Developer Tools, and Collaboration. |
 | **Trophy Noticeboard** (Location D) | **Hackathons & Activities** | Community board with verified badges for SIH 2025, HackWarts, MIT AOE Agentic AI, Prompt Wars, and Innovathon. |
-| **The Bookshelf** (Location E) | **Certificates & Learning** | Serene outdoor library with verified course certificates from Michigan (Coursera), LetsUpgrade, Anthropic, and Google. |
+| **The Bookshelf** (Location E) | **Certificates & Learning** | Serene outdoor library with verified course certificates from Google Cloud / Simplilearn, LetsUpgrade, GUVI, GDG, Anthropic, and ADYPU. |
 | **Village Postbox** (Location F) | **Contact Me** | Red mailbox near the entrance with direct links to LinkedIn, GitHub, and email contact options. |
 | **Whispering Lotus Pond** | **Peaceful Reflection** | Calm animated pond with lotus blossoms and thoughts on craft and perseverance. |
 | **World Guidepost** | **Navigation Guide** | Directional arrows and keybinding reference. |
@@ -101,12 +101,12 @@ All personal information is strictly separated into dedicated files under `src/d
 
 ### 2. Projects (`src/data/projects.ts`)
 - Update live demo URLs, repository URLs, or descriptions for:
+  - `PotionCheck AI — Ingredient Analyzer` (Repo: `https://github.com/kanavjedi0726/Hackawarts-Project`)
+  - `CampusVoice — College Complaint Management System`
+  - `XTunnel — Secure Messaging Platform` (In Development)
+  - `Census 2027 Digital Enumeration Guide` (Live demo: `https://census-2027-smoky.vercel.app`, Repo: `https://github.com/kanavjedi0726/Census-2027`)
   - `CivicLens AI`
   - `MentorForge AI`
-  - `Census 2027 Digital Enumeration Guide` (Live demo: `https://census-2027-smoky.vercel.app`, Repo: `https://github.com/kanavjedi0726/Census-2027`)
-  - `PotionCheck — AI Ingredient Analyzer` (Repo: `https://github.com/kanavjedi0726/Hackawarts-Project`)
-  - `College Complaint Management System`
-  - `Xtunnel — Secure Messaging Platform`
 - Add new projects by appending objects to the `projectsData` array.
 
 ### 3. Skills (`src/data/skills.ts`)
@@ -118,7 +118,7 @@ All personal information is strictly separated into dedicated files under `src/d
 - Add dates, host organizations, and domain tags.
 
 ### 5. Certificates (`src/data/certificates.ts`)
-- Add verification links to `credentialUrl` for Coursera, LetsUpgrade, Anthropic, or Google Gen AI APAC Academy as certificates are issued.
+- Add verification links to `credentialUrl` as certificates are issued or published online.
 
 ---
 

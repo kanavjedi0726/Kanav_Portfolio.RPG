@@ -32,7 +32,7 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
             </div>
             <div className="w-4 h-3 bg-[#fcd3ad]" />
             <div className="w-6 h-5 bg-[#f59e0b] rounded-sm relative flex justify-center">
-              <div className="w-3 h-1 bg-[#d97706] rounded-xs mt-3" />
+              <div className="w-3 h-1 bg-[#d97706] rounded-[2px] mt-3" />
             </div>
             <div className="flex gap-1">
               <div className="w-2.5 h-3 bg-[#2563eb]" />
@@ -44,19 +44,19 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
         {/* Titles */}
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#282638] border border-[#4a4458] rounded-full text-[#fbb938] text-xs font-mono mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Interactive Developer Portfolio</span>
+          <span>Interactive RPG Portfolio</span>
         </div>
 
-        <h1 className="font-pixel text-lg md:text-xl text-[#fbb938] mb-3 leading-relaxed tracking-wide">
-          Welcome to my little world.
+        <h1 className="font-pixel text-base sm:text-lg md:text-xl text-[#fbb938] mb-3 leading-relaxed tracking-wide">
+          Welcome to Kanav's Little World.
         </h1>
 
-        <p className="text-sm md:text-base text-[#f7edd0] font-sans font-medium mb-6 leading-relaxed max-w-md mx-auto">
-          I'm <span className="text-[#fbb938] font-semibold">Kanav</span> — a CSE student exploring software, AI, and the things I can build with them.
+        <p className="text-sm md:text-base text-[#f7edd0] font-sans font-medium mb-4 leading-relaxed max-w-md mx-auto">
+          I'm <span className="text-[#fbb938] font-semibold">Kanav Lodha</span> — a B.Tech CSE student at ADYPU, Pune, exploring AI, software development, and thoughtful things to build.
         </p>
 
-        <p className="text-xs text-[#a5a0b8] font-mono mb-8 max-w-sm mx-auto">
-          Explore a cozy 2D RPG world on your desktop or mobile, or switch straight to recruiter mode for a conventional resume view.
+        <p className="text-xs text-[#a5a0b8] font-mono mb-7 max-w-sm mx-auto leading-relaxed">
+          Walk around the cozy pixel-art village to discover my story, projects, and hobbies — or skip straight to the clean overview.
         </p>
 
         {/* Action Buttons */}
@@ -88,9 +88,9 @@ export const IntroScreen: React.FC<IntroScreenProps> = ({
         </div>
 
         {/* Quick hint */}
-        <div className="mt-6 pt-4 border-t border-[#312e44] text-[11px] text-[#7d7794] font-mono flex items-center justify-center gap-2">
-          <Compass className="w-3.5 h-3.5" />
-          <span>Move with WASD / Arrow keys • Press E to inspect buildings</span>
+        <div className="mt-6 pt-4 border-t border-[#312e44] text-[11px] text-[#8e88a4] font-mono flex items-center justify-center gap-2 flex-wrap">
+          <Compass className="w-3.5 h-3.5 flex-shrink-0" />
+          <span>WASD / Arrows or D-Pad to move • E / Space / Tap to inspect</span>
         </div>
 
       </div>

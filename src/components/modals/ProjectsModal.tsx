@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { DialoguePanel } from '../DialoguePanel';
 import { projectsData } from '../../data/projects';
 import { Project } from '../../types';
-import { ExternalLink, Github, Filter, Sparkles, Code2, ShieldAlert, Cpu, Eye, BookOpen, Layers } from 'lucide-react';
+import { ExternalLink, Github, Filter, Sparkles, Code2, ShieldAlert, Eye, BookOpen, Layers } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
 
 interface ProjectsModalProps {
@@ -118,9 +118,16 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
                       <h3 className="font-semibold text-sm text-[#f7edd0] leading-snug">
                         {project.title}
                       </h3>
-                      <span className="text-[10px] font-mono text-[#a5a0b8]">
-                        {project.category}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                        <span className="text-[10px] font-mono text-[#a5a0b8]">
+                          {project.category}
+                        </span>
+                        {project.featured && (
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#fbb938]/15 border border-[#fbb938]/40 text-[#fbb938] uppercase">
+                            Featured
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -179,7 +186,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
                     </a>
                   ) : (
                     <span className="text-[11px] font-mono text-[#7d7794] italic">
-                      Repo soon
+                      {project.status === 'In Development' ? 'Repo in progress' : 'Private / on request'}
                     </span>
                   )}
                 </div>
@@ -197,7 +204,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
 
               {/* Collapsible Detail drawer */}
               {activeProject?.id === project.id && (
-                <div className="mt-3 pt-3 border-t border-[#3c3749] text-xs text-[#a5a0b8] bg-[#171624] p-3 rounded-lg leading-relaxed animate-in fade-in duration-150">
+                <div className="mt-3 pt-3 border-t border-[#3c3749] text-xs text-[#a5a0b8] bg-[#171624] p-3 rounded-lg leading-relaxed animate-panel-pop">
                   <p className="font-medium text-[#f7edd0] mb-1">Architecture & Purpose:</p>
                   <p className="text-xs text-[#dcd7eb]">{project.description}</p>
                 </div>

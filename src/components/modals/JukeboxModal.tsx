@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DialoguePanel } from '../DialoguePanel';
-import { Play, Pause, Volume2, VolumeX, Music, Disc3, Sparkles, Sliders } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Disc3 } from 'lucide-react';
 import { musicManager } from '../../utils/music';
 
 interface JukeboxModalProps {
@@ -55,12 +55,12 @@ export const JukeboxModal: React.FC<JukeboxModalProps> = ({ onClose }) => {
             {musicManager.isUsingFile() ? 'Town Soundtrack' : 'Littleroot Breeze'}
           </h3>
           <p className="text-xs text-[#dcd7eb] font-mono">
-            {musicManager.isUsingFile() ? 'Connected: public/soundtrack.mp3' : 'Original Handheld RPG Town Soundtrack'}
+            {musicManager.isUsingFile() ? 'Town Soundtrack (MP3)' : 'Original Handheld RPG Town Soundtrack'}
           </p>
           <p className="text-[11px] text-[#a5a0b8] font-sans mt-2 max-w-xs mx-auto leading-relaxed">
-            {musicManager.isUsingFile() 
-              ? 'Currently playing your custom audio file (public/soundtrack.mp3). Fallback to procedural chiptune synthesizer is active if file is removed.' 
-              : 'Inspired by the peaceful, warm nostalgia of classic handheld adventures. A 16-bar looping composition in G Major synthesized entirely with the Web Audio API.'}
+            {musicManager.isUsingFile()
+              ? 'Playing the custom village soundtrack. A cozy Web Audio chiptune synthesizer stands by as fallback.'
+              : 'Inspired by the peaceful, warm nostalgia of classic handheld adventures. A 16-bar looping composition in G Major synthesized with the Web Audio API.'}
           </p>
         </div>
 

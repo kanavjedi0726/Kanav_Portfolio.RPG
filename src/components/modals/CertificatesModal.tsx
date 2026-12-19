@@ -1,7 +1,7 @@
 import React from 'react';
 import { DialoguePanel } from '../DialoguePanel';
 import { certificatesData } from '../../data/certificates';
-import { BookOpen, ExternalLink, CheckCircle, GraduationCap, Award } from 'lucide-react';
+import { ExternalLink, CheckCircle, GraduationCap, Award } from 'lucide-react';
 
 interface CertificatesModalProps {
   onClose: () => void;

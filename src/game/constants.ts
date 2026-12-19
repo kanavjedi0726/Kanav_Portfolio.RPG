@@ -6,9 +6,9 @@ export const MAP_ROWS = 34; // world height in tiles = 1088px
 export const PLAYER_SPEED = 3.6; // pixels per frame at 60fps
 export const INTERACTION_RADIUS = 52; // pixels
 
-// Starting spawn point for the player (near the entrance/mailbox)
-export const START_X = 20 * TILE_SIZE + 16;
-export const START_Y = 25 * TILE_SIZE;
+// Starting spawn point for the player (centered on the main entrance avenue)
+export const START_X = 21 * TILE_SIZE + 16;
+export const START_Y = 26 * TILE_SIZE + 16;
 
 // Key interactive landmarks across the world
 export const INTERACTIVE_ZONES: InteractiveZone[] = [
@@ -105,7 +105,7 @@ export const INTERACTIVE_ZONES: InteractiveZone[] = [
     width: 6,
     height: 5,
     triggerX: 22,
-    triggerY: 18,
+    triggerY: 19,
     icon: 'water',
     badgeText: 'REFLECT',
     description: 'Calm ripples, floating lotus pads, and thoughts on craft and perseverance.'
@@ -127,7 +127,7 @@ export const INTERACTIVE_ZONES: InteractiveZone[] = [
   {
     id: 'jukebox',
     name: "Cabin Phonograph",
-    subtitle: "Original Nostalgic Soundtrack",
+    subtitle: "Village Soundtrack & Audio",
     x: 16,
     y: 11,
     width: 2,
@@ -136,6 +136,6 @@ export const INTERACTIVE_ZONES: InteractiveZone[] = [
     triggerY: 12,
     icon: 'music',
     badgeText: 'JUKEBOX',
-    description: 'Listen to the original nostalgic chiptune soundtrack "Littleroot Breeze".'
+    description: 'Play or pause the village soundtrack and adjust audio levels.'
   }
 ];

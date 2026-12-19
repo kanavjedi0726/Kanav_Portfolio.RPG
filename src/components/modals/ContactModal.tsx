@@ -15,7 +15,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
 
   const handleCopyEmail = () => {
     if (hasEmail) {
-      navigator.clipboard.writeText(profileData.socialLinks.email!);
+      navigator.clipboard?.writeText(profileData.socialLinks.email!).catch(() => {});
       soundManager.playBlip();
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -93,23 +93,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
           </a>
 
           {/* Email Channel */}
-          <div className="p-4 rounded-xl bg-[#201e30] border-2 border-[#3c3749] shadow-pixel flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#22c55e]/15 border border-[#22c55e]/40 flex items-center justify-center text-[#4ade80]">
-                <Mail className="w-5 h-5" />
+          {hasEmail && (
+            <div className="p-4 rounded-xl bg-[#201e30] border-2 border-[#3c3749] hover:border-[#22c55e]/60 transition-all shadow-pixel flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[#22c55e]/15 border border-[#22c55e]/40 flex items-center justify-center text-[#4ade80] flex-shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-sm text-[#f7edd0]">
+                    Email Inquiries
+                  </h4>
+                  <p className="text-xs text-[#a5a0b8] font-mono truncate">
+                    {profileData.socialLinks.email}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-sm text-[#f7edd0]">
-                  Email Inquiries
-                </h4>
-                <p className="text-xs text-[#a5a0b8] font-mono">
-                  {hasEmail ? profileData.socialLinks.email : "Email configuration placeholder (edit in src/data/profile.ts)"}
-                </p>
-              </div>
-            </div>
 
-            {hasEmail ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <a
                   href={`mailto:${profileData.socialLinks.email}`}
                   className="px-3 py-1.5 bg-[#22c55e] hover:bg-[#16a34a] text-[#14141d] font-mono font-bold text-xs rounded-lg flex items-center gap-1.5 transition-all shadow-pixel-sm"
@@ -118,6 +118,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
                   <span>Send Mail</span>
                 </a>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
                   className="px-3 py-1.5 bg-[#2c2a3e] hover:bg-[#3d3a54] text-[#f7edd0] font-mono text-xs rounded-lg border border-[#4a4458] flex items-center gap-1.5 transition-all"
                 >
@@ -125,12 +126,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
                   <span>{copied ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
-            ) : (
-              <span className="text-[11px] font-mono text-[#7d7794] italic">
-                Connect via LinkedIn or GitHub above
-              </span>
-            )}
-          </div>
+            </div>
+          )}
 
         </div>
 

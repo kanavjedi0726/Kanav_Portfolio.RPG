@@ -185,12 +185,13 @@ class BackgroundMusicManager {
     return this.isMuted;
   }
 
+  // Check whether audio file exists without spamming console on fallback
   public isUsingFile(): boolean {
     return this.isUsingAudioFile;
   }
 
   public getTrackTitle(): string {
-    return this.isUsingAudioFile ? "Town Soundtrack (soundtrack.mp3)" : "Littleroot Breeze (Original Chiptune)";
+    return this.isUsingAudioFile ? "Town Soundtrack" : "Littleroot Breeze";
   }
 
   public setVolume(vol: number) {
@@ -240,13 +241,20 @@ class BackgroundMusicManager {
         const playPromise = this.audioElement.play();
         if (playPromise !== undefined) {
           playPromise.then(() => {
+            // Guard against race condition if user paused while play() was pending
+            if (!this.isPlayingState) {
+              this.stopAudioElement();
+              return;
+            }
             // Successfully started playing audio file!
             this.isUsingAudioFile = true;
             this.stopSynth();
             this.notify();
           }).catch(() => {
             // Error starting audio file (e.g. 404 or unplayable), fall back to synth
-            this.fallbackToSynthesizer();
+            if (this.isPlayingState) {
+              this.fallbackToSynthesizer();
+            }
           });
           return;
         }

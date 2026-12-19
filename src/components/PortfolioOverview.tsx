@@ -17,13 +17,14 @@ import {
   Code2, 
   Sparkles, 
   Send, 
-  FileText, 
-  Filter,
-  CheckCircle2,
+  Copy,
+  Check,
   Heart,
   Music,
   Sun,
-  Users
+  Users,
+  Orbit,
+  Guitar
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { MusicPlayerWidget } from './MusicPlayerWidget';
@@ -34,6 +35,17 @@ interface PortfolioOverviewProps {
 
 export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGame }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const hasEmail = Boolean(profileData.socialLinks.email && profileData.socialLinks.email.trim().length > 0);
+
+  const handleCopyEmail = () => {
+    if (!hasEmail) return;
+    navigator.clipboard?.writeText(profileData.socialLinks.email!).catch(() => {});
+    soundManager.playBlip();
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const categories = ['All', 'AI', 'Web Development', 'Systems & Security'];
 
@@ -84,8 +96,11 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
       <main className="max-w-5xl mx-auto px-4 py-10 space-y-16">
         
         {/* HERO SECTION */}
-        <section className="bg-[#1e1c2e] border-2 border-[#3c3749] rounded-2xl p-6 sm:p-10 shadow-pixel-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-radial from-[#fbb938]/10 to-transparent pointer-events-none" />
+        <section id="about" className="bg-[#1e1c2e] border-2 border-[#3c3749] rounded-2xl p-6 sm:p-10 shadow-pixel-lg relative overflow-hidden">
+          <div
+            className="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(251,185,56,0.14) 0%, rgba(251,185,56,0) 70%)' }}
+          />
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-4 max-w-2xl">
@@ -153,13 +168,13 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               </div>
               {/* Face with eyes */}
               <div className="w-9 h-6 bg-[#fcd3ad] flex items-center justify-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-xs" />
-                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-xs" />
+                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-[1px]" />
+                <div className="w-1.5 h-1.5 bg-[#1e1b4b] rounded-[1px]" />
               </div>
               {/* Yellow Hoodie Body */}
               <div className="w-14 h-10 bg-[#f59e0b] rounded-sm relative flex justify-center">
                 <div className="w-4 h-1.5 bg-[#fbbf24] rounded-full -top-0.5" />
-                <div className="w-7 h-3 bg-[#d97706] rounded-xs mt-5" />
+                <div className="w-7 h-3 bg-[#d97706] rounded-[2px] mt-5" />
               </div>
               {/* Blue Pants */}
               <div className="flex gap-1.5">
@@ -194,13 +209,16 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
             </div>
 
             {/* Passions Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
               {profileData.beyondTheCode.passions.map(item => (
                 <div 
                   key={item.title}
                   className="p-4 rounded-xl bg-[#161424] border border-[#383348] hover:border-[#fbb938] transition-all flex flex-col justify-between"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#28253a] border border-[#4a4458] flex items-center justify-center text-[#fbb938] mb-3">
+                    {item.icon === 'orbit' && <Orbit className="w-5 h-5" />}
+                    {item.icon === 'gamepad' && <Gamepad2 className="w-5 h-5" />}
+                    {item.icon === 'guitar' && <Guitar className="w-5 h-5" />}
                     {item.icon === 'music' && <Music className="w-5 h-5" />}
                     {item.icon === 'sun' && <Sun className="w-5 h-5" />}
                     {item.icon === 'sparkles' && <Sparkles className="w-5 h-5" />}
@@ -255,9 +273,16 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="font-bold text-base text-[#f7edd0]">
-                      {project.title}
-                    </h3>
+                    <div>
+                      <h3 className="font-bold text-base text-[#f7edd0]">
+                        {project.title}
+                      </h3>
+                      {project.featured && (
+                        <span className="inline-block mt-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#fbb938]/15 border border-[#fbb938]/40 text-[#fbb938] uppercase">
+                          Featured
+                        </span>
+                      )}
+                    </div>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded border flex-shrink-0 ${
                       project.status === 'Completed'
                         ? 'bg-[#15803d]/20 border-[#22c55e]/40 text-[#4ade80]'
@@ -309,8 +334,8 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
                       <span>Source Code</span>
                     </a>
                   ) : (
-                    <span className="text-xs font-mono text-[#6d6682] italic">
-                      Repository available upon request
+                    <span className="text-xs font-mono text-[#7d7794] italic">
+                      {project.status === 'In Development' ? 'Repository in progress' : 'Private / available upon request'}
                     </span>
                   )}
                 </div>
@@ -469,6 +494,18 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
                     </span>
                   ))}
                 </div>
+
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-3 text-[11px] font-mono text-[#fbb938] hover:text-[#ffe17d] transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>Verify Credential</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -495,7 +532,7 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               <div className="flex items-center gap-3">
                 <Linkedin className="w-5 h-5 text-[#38bdf8]" />
                 <span className="text-xs font-mono text-[#f7edd0] group-hover:text-[#38bdf8]">
-                  LinkedIn Connection
+                  LinkedIn Profile
                 </span>
               </div>
               <ExternalLink className="w-4 h-4 text-[#a5a0b8]" />
@@ -515,6 +552,35 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
               </div>
               <ExternalLink className="w-4 h-4 text-[#a5a0b8]" />
             </a>
+
+            {hasEmail && (
+              <div className="sm:col-span-2 p-4 rounded-xl bg-[#161424] border-2 border-[#3c3749] hover:border-[#22c55e]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-5 h-5 text-[#4ade80] flex-shrink-0" />
+                  <div className="min-w-0">
+                    <span className="text-xs font-mono text-[#f7edd0] block font-semibold">Email</span>
+                    <span className="text-xs font-mono text-[#a5a0b8] block truncate">{profileData.socialLinks.email}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <a
+                    href={`mailto:${profileData.socialLinks.email}`}
+                    className="px-3 py-1.5 bg-[#22c55e] hover:bg-[#16a34a] text-[#14141d] font-mono font-bold text-xs rounded-lg flex items-center gap-1.5 transition-all"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Send Mail</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-3 py-1.5 bg-[#2c2a3e] hover:bg-[#3d3a54] text-[#f7edd0] font-mono text-xs rounded-lg border border-[#4a4458] flex items-center gap-1.5 transition-all"
+                  >
+                    {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#4ade80]" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -522,7 +588,7 @@ export const PortfolioOverview: React.FC<PortfolioOverviewProps> = ({ onBackToGa
 
       {/* Footer */}
       <footer className="border-t border-[#3c3749] py-8 text-center text-xs font-mono text-[#a5a0b8]">
-        <p>Built with care by Kanav • Computer Science Engineering • ADYPU Pune</p>
+        <p>Built with care by {profileData.name} • B.Tech CSE • ADYPU, Pune</p>
         <p className="text-[10px] text-[#6d6682] mt-1">Kanav's Little World — A developer's journey, one pixel at a time.</p>
       </footer>
 

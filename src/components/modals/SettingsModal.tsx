@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DialoguePanel } from '../DialoguePanel';
-import { Volume2, VolumeX, Eye, RotateCcw, Briefcase, Keyboard, Smartphone, Check, Music, Play, Pause } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Briefcase, Keyboard, Music, Play, Pause } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
 import { musicManager } from '../../utils/music';
 
@@ -54,8 +54,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <Music className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-semibold text-sm text-[#f7edd0]">Background Music ("Littleroot Breeze")</h4>
-                <p className="text-xs text-[#a5a0b8]">Original nostalgic chiptune synthesized with Web Audio</p>
+                <h4 className="font-semibold text-sm text-[#f7edd0]">Background Music ({musicManager.getTrackTitle()})</h4>
+                <p className="text-xs text-[#a5a0b8]">
+                  {musicManager.isUsingFile()
+                    ? 'Playing the custom village soundtrack'
+                    : 'Cozy town soundtrack with Web Audio fallback'}
+                </p>
               </div>
             </div>
             <button
@@ -131,7 +135,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
             <div className="bg-[#161522] p-2.5 rounded-lg border border-[#312e44]">
               <span className="text-[#a5a0b8] block mb-1">Interact</span>
-              <span className="text-[#fbb938] font-bold">E or Enter Key</span>
+              <span className="text-[#fbb938] font-bold">E, Space, or Enter</span>
             </div>
             <div className="bg-[#161522] p-2.5 rounded-lg border border-[#312e44]">
               <span className="text-[#a5a0b8] block mb-1">Close Dialogue</span>

@@ -143,7 +143,6 @@ export function generateWorldMap(): TileMap {
     { x: 27, y: 14 }, { x: 26, y: 15 },
     { x: 15, y: 22 }, { x: 16, y: 23 },
     { x: 27, y: 22 }, { x: 28, y: 23 },
-    { x: 14, y: 8 },  { x: 15, y: 8 },
     { x: 20, y: 27 }, { x: 24, y: 27 }
   ];
   flowerPatches.forEach(p => {
@@ -165,11 +164,13 @@ export function generateWorldMap(): TileMap {
     decorations.push({ type: 'tree', x: t.x, y: t.y });
   });
 
-  // Decorative boulders and lanterns
-  decorations.push({ type: 'lantern', x: 21, y: 23 });
-  decorations.push({ type: 'lantern', x: 22, y: 23 });
-  decorations.push({ type: 'lantern', x: 13, y: 13 });
-  decorations.push({ type: 'lantern', x: 31, y: 12 });
+  // Decorative lanterns & lakeside benches
+  decorations.push({ type: 'lantern', x: 20, y: 23 });
+  decorations.push({ type: 'lantern', x: 23, y: 23 });
+  decorations.push({ type: 'lantern', x: 12, y: 13 });
+  decorations.push({ type: 'lantern', x: 14, y: 13 });
+  decorations.push({ type: 'lantern', x: 30, y: 12 });
+  decorations.push({ type: 'lantern', x: 32, y: 12 });
   decorations.push({ type: 'bench', x: 18, y: 16 });
   decorations.push({ type: 'bench', x: 25, y: 16 });
 

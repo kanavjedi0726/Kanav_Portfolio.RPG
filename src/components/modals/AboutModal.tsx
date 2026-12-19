@@ -1,7 +1,7 @@
 import React from 'react';
 import { DialoguePanel } from '../DialoguePanel';
 import { profileData } from '../../data/profile';
-import { GraduationCap, MapPin, Heart, Sparkles, BookOpen, Code, Github, Linkedin, Music, Sun, Users } from 'lucide-react';
+import { GraduationCap, MapPin, Heart, Sparkles, BookOpen, Code, Github, Linkedin, Music, Sun, Users, Orbit, Gamepad2, Guitar } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
 
 interface AboutModalProps {
@@ -42,7 +42,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             {/* Yellow Hoodie */}
             <div className="w-8 h-6 bg-[#f59e0b] rounded-sm relative flex justify-center">
               <div className="w-2 h-1 bg-[#fbbf24] rounded-full -top-0.5" />
-              <div className="w-4 h-2 bg-[#d97706] rounded-xs mt-3" />
+              <div className="w-4 h-2 bg-[#d97706] rounded-[2px] mt-3" />
             </div>
             {/* Blue pants */}
             <div className="flex gap-1">
@@ -139,13 +139,16 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             </div>
 
             {/* Passion Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
               {profileData.beyondTheCode.passions.map(item => (
                 <div 
                   key={item.title}
-                  className="p-2.5 rounded-lg bg-[#181624] border border-[#383348] flex items-start gap-2.5"
+                  className="p-2.5 rounded-lg bg-[#181624] border border-[#383348] hover:border-[#fbb938]/60 transition-colors flex items-start gap-2.5"
                 >
                   <div className="w-7 h-7 rounded-md bg-[#28253a] border border-[#4a4458] flex items-center justify-center text-[#fbb938] flex-shrink-0 mt-0.5">
+                    {item.icon === 'orbit' && <Orbit className="w-3.5 h-3.5" />}
+                    {item.icon === 'gamepad' && <Gamepad2 className="w-3.5 h-3.5" />}
+                    {item.icon === 'guitar' && <Guitar className="w-3.5 h-3.5" />}
                     {item.icon === 'music' && <Music className="w-3.5 h-3.5" />}
                     {item.icon === 'sun' && <Sun className="w-3.5 h-3.5" />}
                     {item.icon === 'sparkles' && <Sparkles className="w-3.5 h-3.5" />}

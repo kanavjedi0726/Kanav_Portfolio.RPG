@@ -1,13 +1,25 @@
 import React from 'react';
 import { DialoguePanel } from '../DialoguePanel';
-import { Compass, Waves, Sparkles, MapPin } from 'lucide-react';
+import { Compass, Waves, ArrowRight } from 'lucide-react';
+import { ModalType } from '../../types';
+import { soundManager } from '../../utils/sound';
 
 interface SecretModalProps {
   type: 'pond' | 'signpost';
   onClose: () => void;
+  onNavigate?: (modal: ModalType) => void;
 }
 
-export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose }) => {
+const GUIDE_DESTINATIONS: { id: ModalType; direction: string; label: string; color: string }[] = [
+  { id: 'about', direction: 'North-West', label: "Kanav's Cabin (About Me)", color: 'text-[#fbb938]' },
+  { id: 'projects', direction: 'North-East', label: 'Developer Workshop (Projects)', color: 'text-[#38bdf8]' },
+  { id: 'skills', direction: 'South-East', label: 'Skill Monolith (Skill Tree)', color: 'text-[#c084fc]' },
+  { id: 'achievements', direction: 'South-West', label: 'Trophy Board (Hackathons)', color: 'text-[#4ade80]' },
+  { id: 'certificates', direction: 'West Central', label: 'Bookshelf (Certificates)', color: 'text-[#93c5fd]' },
+  { id: 'contact', direction: 'South Entrance', label: 'Village Postbox (Contact)', color: 'text-[#f43f5e]' },
+];
+
+export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose, onNavigate }) => {
   if (type === 'pond') {
     return (
       <DialoguePanel
@@ -38,41 +50,35 @@ export const SecretModal: React.FC<SecretModalProps> = ({ type, onClose }) => {
     <DialoguePanel
       title="World Guidepost"
       badgeText="Overworld Map"
-      subtitle="Points of Interest"
+      subtitle="Points of Interest — Click to Jump"
       onClose={onClose}
       maxWidth="max-w-md"
     >
       <div className="space-y-3.5">
         <div className="flex items-center gap-2 text-xs font-mono text-[#fbb938]">
           <Compass className="w-4 h-4" />
-          <span>Overworld Landmarks:</span>
+          <span>Walk there, or select a landmark below:</span>
         </div>
 
         <ul className="space-y-2 text-xs font-mono text-[#dcd7eb]">
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#fbb938]">North-West:</span>
-            <span>Kanav's Cabin (About Me)</span>
-          </li>
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#38bdf8]">North-East:</span>
-            <span>Developer Workshop (Projects)</span>
-          </li>
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#c084fc]">South-East:</span>
-            <span>Skill Monolith (Skill Tree)</span>
-          </li>
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#4ade80]">South-West:</span>
-            <span>Trophy Board (Hackathons)</span>
-          </li>
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#93c5fd]">West Central:</span>
-            <span>Bookshelf (Certificates)</span>
-          </li>
-          <li className="p-2.5 rounded-lg bg-[#201e30] border border-[#3c3749] flex items-center justify-between">
-            <span className="text-[#f43f5e]">South Entrance:</span>
-            <span>Village Postbox (Contact)</span>
-          </li>
+          {GUIDE_DESTINATIONS.map(dest => (
+            <li key={dest.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playInteract();
+                  if (onNavigate) onNavigate(dest.id);
+                }}
+                className="w-full p-2.5 rounded-lg bg-[#201e30] hover:bg-[#2a273f] border border-[#3c3749] hover:border-[#fbb938] flex items-center justify-between gap-2 transition-all text-left group"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
+                  <span className={`${dest.color} font-bold flex-shrink-0`}>{dest.direction}:</span>
+                  <span className="truncate">{dest.label}</span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#a5a0b8] group-hover:text-[#fbb938] flex-shrink-0" />
+              </button>
+            </li>
+          ))}
         </ul>
       </div>
     </DialoguePanel>

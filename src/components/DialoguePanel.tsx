@@ -32,8 +32,11 @@ export const DialoguePanel: React.FC<DialoguePanelProps> = ({
   }, [onClose]);
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#0c0b12]/80 backdrop-blur-sm animate-in fade-in duration-200"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#0c0b12]/80 backdrop-blur-sm animate-rpg-fade"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           soundManager.playClose();
@@ -41,8 +44,8 @@ export const DialoguePanel: React.FC<DialoguePanelProps> = ({
         }
       }}
     >
-      <div 
-        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col bg-[#1b1a27] border-4 border-[#5c3c26] rounded-2xl shadow-pixel-lg overflow-hidden`}
+      <div
+        className={`relative w-full ${maxWidth} max-h-[90dvh] flex flex-col bg-[#1b1a27] border-4 border-[#5c3c26] rounded-2xl shadow-pixel-lg overflow-hidden animate-panel-pop`}
       >
         {/* Decorative corner brackets */}
         <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#fbb938] pointer-events-none" />

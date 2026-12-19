@@ -1,23 +1,19 @@
 import { ProfileData } from '../types';
 
 /**
- * Personal profile details for Kanav.
- * Edit this file to update your bio, social links, and contact information.
- * 
- * NOTE FOR KANAV:
- * - Update `email` below with your real address when ready.
- * - If you have a resume PDF, place it in public/resume.pdf and set `resumeUrl: '/resume.pdf'`.
+ * Personal profile details for Kanav Lodha.
+ * Edit this file to update bio, social links, contact email, and hobbies.
  */
 export const profileData: ProfileData = {
   name: "Kanav Lodha",
-  role: "Computer Science Engineering Student & Aspiring Developer",
+  role: "B.Tech CSE Student & Aspiring Software Developer",
   tagline: "A developer's journey, one pixel at a time.",
-  bioIntro: "Hey, I'm Kanav! I'm a Computer Science Engineering student at ADYPU, Pune, interested in building useful software and exploring the world of AI. I enjoy experimenting with ideas, participating in hackathons, learning new technologies, and turning concepts into working projects.",
+  bioIntro: "Hey, I'm Kanav Lodha! I'm a B.Tech CSE student at ADYPU, Pune, interested in building practical software, exploring AI, and turning curious ideas into working projects.",
   fullBio: [
-    "I am currently pursuing my degree in Computer Science Engineering at Ajeenkya DY Patil University (ADYPU), Pune.",
-    "My focus centers around software development, practical applications of Artificial Intelligence, and modern web technologies.",
-    "I love participating in hackathons, building functional prototypes under constraints, collaborating with teams, and exploring open source technologies.",
-    "When I'm not writing code, I enjoy reading about emerging tech developments, designing playful interactive experiences, and refining project architectures."
+    "I'm currently pursuing my B.Tech in Computer Science and Engineering at Ajeenkya DY Patil University (ADYPU), Pune.",
+    "Most of my curiosity sits at the intersection of software development, practical Artificial Intelligence, and building clean web experiences people actually enjoy using.",
+    "I enjoy jumping into hackathons, turning rough concepts into working prototypes under tight deadlines, teaming up with peers, and learning new tools along the way.",
+    "When I'm not coding, you'll probably find me stargazing, rewatching Star Wars, gaming, picking up my guitar, or putting a good playlist on loop."
   ],
   education: {
     degree: "B.Tech in Computer Science and Engineering",
@@ -28,27 +24,28 @@ export const profileData: ProfileData = {
   socialLinks: {
     github: "https://github.com/kanavjedi0726",
     linkedin: "https://www.linkedin.com/in/kanavlodha2607/",
-    // EDITABLE: Add your verified email address here:
-    email: "", // Leave blank or provide your email like "yourname@example.com"
+    email: "kanavjedi17950@gmail.com"
   },
   interests: [
     "Artificial Intelligence & Agentic Workflows",
     "Full-Stack Web Development",
-    "Civic Technology & Digital Public Infrastructure",
+    "Civic Technology & Practical Software",
     "Hackathons & Rapid Prototyping",
     "Creative Coding & Game Mechanics"
   ],
   beyondTheCode: {
     paragraphs: [
-      "Beyond code, I'm someone who finds genuine joy in the little things — a good playlist on loop, a peaceful sunset, a walk surrounded by lush greenery, or simply discovering a quiet spot that feels welcoming. I love music and visual aesthetics, and I believe a little creativity can make even ordinary things feel special.",
-      "I'm naturally curious, so I'm always exploring new AI tools, experimenting with novel ideas, and figuring out what I can bring to life next. I also really enjoy meeting new people, exchanging perspectives, and collaborating on projects that challenge me to learn something new.",
-      "For me, it's not just about writing syntax. It's about exploring, creating, and finding thoughtful ways to turn imagination into real, working experiences."
+      "Beyond code, I'm someone who gets excited about the night sky and the endless curiosity of space and astronomy — figuring out how things work far beyond our little corner of the universe has always fascinated me.",
+      "I'm also a big Star Wars fan and love unwinding with video games, a good playlist on loop, and playing guitar. A peaceful sunset, lush greenery, and a quiet welcoming spot can easily reset my whole day.",
+      "I enjoy meeting new people, trading perspectives, and building alongside curious teammates. For me, technology isn't just syntax — it's a creative way to explore ideas and bring small worlds to life."
     ],
     passions: [
-      { title: "Music & Playlists", desc: "Always plugged into music while working, thinking, or unwinding.", icon: "music" },
-      { title: "Nature & Sunsets", desc: "Peaceful greenery, calming scenery, cozy aesthetics, and walks.", icon: "sun" },
-      { title: "AI Exploration", desc: "Curious about emerging AI paradigms and creative tech tools.", icon: "sparkles" },
-      { title: "People & Collaboration", desc: "Exchanging perspectives and building with inspiring teammates.", icon: "users" }
+      { title: "Space & Astronomy", desc: "Fascinated by the night sky, stargazing, and cosmic curiosity.", icon: "orbit" },
+      { title: "Star Wars & Gaming", desc: "Longtime Star Wars fan who loves storytelling and games.", icon: "gamepad" },
+      { title: "Music & Guitar", desc: "Always plugged into a playlist and enjoying time with guitar.", icon: "guitar" },
+      { title: "Nature & Sunsets", desc: "Peaceful greenery, warm sunsets, and cozy walks outdoors.", icon: "sun" },
+      { title: "AI Exploration", desc: "Curious about emerging AI tools and creative tech experiments.", icon: "sparkles" },
+      { title: "People & Collaboration", desc: "Exchanging ideas and building with thoughtful teammates.", icon: "users" }
     ]
   }
 };

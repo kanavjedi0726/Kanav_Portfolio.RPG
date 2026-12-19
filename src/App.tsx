@@ -34,11 +34,20 @@ export const App: React.FC = () => {
   // Callback when player steps near or interacts with landmark
   const handleDiscoverZone = useCallback((zoneId: string) => {
     setDiscoveredZones(prev => {
+      if (prev.has(zoneId)) return prev;
       const next = new Set(prev);
       next.add(zoneId);
       return next;
     });
   }, []);
+
+  // Open a modal and mark it discovered if it's a core landmark
+  const handleOpenModal = useCallback((modal: ModalType) => {
+    if (['about', 'projects', 'skills', 'achievements', 'certificates', 'contact', 'pond', 'signpost', 'jukebox'].includes(modal)) {
+      handleDiscoverZone(modal);
+    }
+    setActiveModal(modal);
+  }, [handleDiscoverZone]);
 
   // Game loop hook
   const {
@@ -70,7 +79,10 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#121118]">
+    <div className={isRecruiterMode
+      ? 'relative w-full min-h-[100dvh] bg-[#14131d]'
+      : 'relative w-screen h-[100dvh] overflow-hidden bg-[#121118]'
+    }>
       
       {/* 1. Introduction Screen Modal (First time visit) */}
       {showIntro && (
@@ -90,7 +102,7 @@ export const App: React.FC = () => {
           {/* Top Bar HUD */}
           <HUD
             discoveredZones={discoveredZones}
-            onOpenModal={setActiveModal}
+            onOpenModal={handleOpenModal}
             onToggleRecruiterMode={handleOpenRecruiterMode}
             isRecruiterMode={false}
           />
@@ -104,6 +116,7 @@ export const App: React.FC = () => {
               isMoving={isMoving}
               walkFrame={walkFrame}
               nearbyZone={nearbyZone}
+              discoveredZones={discoveredZones}
               onTriggerInteraction={triggerInteraction}
             />
           </div>
@@ -121,8 +134,8 @@ export const App: React.FC = () => {
       {activeModal === 'about' && (
         <AboutModal
           onClose={() => setActiveModal('none')}
-          onOpenProjects={() => setActiveModal('projects')}
-          onOpenContact={() => setActiveModal('contact')}
+          onOpenProjects={() => handleOpenModal('projects')}
+          onOpenContact={() => handleOpenModal('contact')}
         />
       )}
 
@@ -166,6 +179,7 @@ export const App: React.FC = () => {
         <SecretModal
           type={activeModal}
           onClose={() => setActiveModal('none')}
+          onNavigate={handleOpenModal}
         />
       )}
 
